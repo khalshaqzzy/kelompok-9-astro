@@ -48,7 +48,7 @@ The visual arc runs from **paper (dusk) to night and back to paper (dawn)**. The
 |---|----|-------|---------|---------------------------|
 | 01 | `awal` | paper | Hero | Title "Malam / Langit / Semeru"; lead sentence with inline chips (2.461 mdpl, Bortle 4); CTAs to `#senja` and `#kelayakan`; watercolour bouquet reveal (the single orchestrated load moment) |
 | 02 | `senja` | night | Mengapa langit gelap | 520svh sticky scroll story: a clip-path window opens and dusk crossfades to the Milky Way; ferns turn to silhouettes; 4 statistics (80%, 1 dari 3, 7–10%, Bosscha); closing line |
-| 03 | `kawasan` | night | Dua kawasan | Map strip of Java to Flores (Natural Earth coastlines, `src/data/geo.ts`) with the 8° LS line, glowing markers, animated route and ± 830 km; two site cards with a 3-cell stat strip (elevation, SQM, Bortle), notes and coordinates |
+| 03 | `kawasan` | night | Dua kawasan | A decorative ImageGen "atlas plate" of Ranu Kumbolo at night (`deco.plate` and `deco.plateM`), drawn from real terrain and an OSM shoreline and rotated with south to the upper right. It has no labels or data, by owner request: there is no Java–Flores comparison visual. Two site cards follow, with a 3-cell stat strip (elevation, SQM, Bortle), notes and coordinates |
 | 04 | `membaca` | night | Membaca langit | Definitions of SQM, Bortle and NELM; generated sky dome per Bortle class inside an atlas ring; one continuous dark-to-lamp Bortle track with markers for both sites. On mobile the dome comes before the definitions |
 | 05 | `data` | night | Data satelit | Toggle between the two sites; SQM counter; ratio bar; responsive SQM timeline 2012–2025 (pixel-sized via ResizeObserver) with a 2012/2025/change strip; one wide card combining the all-sky dome (atlas ring, sky-view compass), narrative, list of skyglow sources and methodology disclosure |
 | 06 | `warga` | night | Pengamatan warga | Global and Indonesia report counts beside the heading; two matching radar cards (13 observations around Bromo; none within 150 km of Ruteng) with stat strips; "Kesenjangan magnitudo" scale comparing citizen LM 2,7–3,3 with the expected 6,1–6,5; 4 reasons as always-open icon cards |
@@ -193,7 +193,7 @@ These are a baseline only. The target is more polished than all three.
   - Watercolour on dark: `wash-night-band` (section seams), `wash-night-warm` (behind the all-sky dome), `wash-night-blot` (behind the radars), `fern-night-left` and `fern-night-right` (gutters, desktop only), `flower-night`.
   - Star-atlas etching, drawn procedurally from real star coordinates: `atlas-crux`, `atlas-scorpius`, `atlas-ring` (around the sky domes), `atlas-grid` (behind the Kawasan header), `atlas-compass`.
   - `atlas-ring` uses sky-view orientation, with T (east) on the left. The T and B glyphs were swapped after generation. Notes are in `.agents/gen-notes/deco/`.
-- `src/data/geo.ts` is generated from Natural Earth 1:10m land (public domain) by a script. Do not edit it by hand.
+- `ranu-kumbolo-plate(-sm|-m).webp`: the Kawasan opener plate. Credits are in `credits.json`, and notes in `.agents/gen-notes/kawasan/plate.md`.
 
 ## 9. Acceptance criteria
 

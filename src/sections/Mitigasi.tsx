@@ -22,7 +22,13 @@ function Zonasi() {
   return (
     <div className="panel-paper grid gap-6 rounded-[32px] p-4 md:grid-cols-[1.05fr_1fr] md:items-center md:p-8">
       <div className="relative mx-auto aspect-square w-full max-w-[460px]">
-        <Crossfade src={zonasiSrc(z)} alt={`Peta zonasi, ${zone.name} disorot`} className="absolute inset-0 rounded-[24px]" duration={600} small />
+        <Crossfade
+          src={zonasiSrc(z)}
+          alt={`Peta zonasi, ${zone.name} disorot`}
+          className="absolute inset-0 rounded-[24px]"
+          duration={600}
+          small
+        />
         <svg viewBox="0 0 320 320" className="absolute inset-0 size-full" role="group" aria-label="Ketuk zona pada peta">
           {rings.map((r) => (
             <circle
@@ -72,14 +78,28 @@ function Zonasi() {
           ))}
         </div>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={z} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }} className="mt-5">
+          <motion.div
+            key={z}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22 }}
+            className="mt-5"
+          >
             <h3 className="text-[1.6rem] leading-tight font-medium tracking-[-0.03em]">{zone.name}</h3>
             <p className="t-small text-ink-muted">{zone.where}</p>
             <ul className="mt-4 space-y-2">
               {zone.rules.map((r) => (
                 <li key={r} className="flex gap-3 text-[1rem] leading-snug text-ink-2">
                   <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-fern" aria-hidden>
-                    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M3 8.5l3 3 7-7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   {r}
                 </li>
@@ -122,7 +142,9 @@ function Lampu() {
         <Crossfade src={src} alt="Simulasi lampu jalan di Desa Ranupani" className="absolute inset-0" duration={550} />
         <div className="absolute top-4 left-4 w-40 rounded-2xl bg-night/70 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-md">
           <p className="text-[0.7rem] text-night-muted">Cahaya ke langit</p>
-          <p className={clsx("t-num text-[1.5rem] leading-none font-medium transition-colors", skyPct > 40 ? "text-lamp" : "text-star")}>{skyPct}%</p>
+          <p className={clsx("t-num text-[1.5rem] leading-none font-medium transition-colors", skyPct > 40 ? "text-lamp" : "text-star")}>
+            {skyPct}%
+          </p>
           <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
             <motion.div className="h-full rounded-full bg-lamp" animate={{ width: `${skyPct}%` }} transition={spring} />
           </div>
@@ -130,7 +152,6 @@ function Lampu() {
       </div>
       <div className="p-5 md:p-8">
         <h3 className="t-h3">Lampu yang ramah langit</h3>
-        <p className="t-small mt-1 text-ink-muted">Lima prinsip pencahayaan luar ruang yang bertanggung jawab (DarkSky International & IES, 2020). Coba terapkan satu per satu.</p>
         <div className="mt-5 grid gap-2">
           {toggles.map((x) => {
             const active = !!t[x.id];
@@ -150,14 +171,18 @@ function Lampu() {
                   <span className={clsx("t-small block", active ? "text-paper-3/70" : "text-ink-muted")}>{x.note}</span>
                 </span>
                 <span className={clsx("relative h-6 w-10 shrink-0 rounded-full transition-colors", active ? "bg-sun" : "bg-ink/15")}>
-                  <motion.span layout transition={spring} className={clsx("absolute top-0.5 size-5 rounded-full bg-paper-3 shadow", active ? "right-0.5" : "left-0.5")} />
+                  <motion.span
+                    layout
+                    transition={spring}
+                    className={clsx("absolute top-0.5 size-5 rounded-full bg-paper-3 shadow", active ? "right-0.5" : "left-0.5")}
+                  />
                 </span>
               </button>
             );
           })}
         </div>
         <p className="t-small mt-4 text-ink-muted">
-          Prinsip kelima: <span className="text-ink">pastikan cahayanya memang bermanfaat</span>. Jika tidak diperlukan, jangan dipasang.
+          Aturan paling sederhana: <span className="text-ink">kalau lampu tidak diperlukan, jangan dipasang</span>.
         </p>
       </div>
     </div>
@@ -169,11 +194,9 @@ export function Mitigasi() {
     <section id="mitigasi" data-section="mitigasi" data-theme="paper" className="grain relative bg-paper pb-24 text-ink md:pb-36">
       <div className="wrap">
         <div className="max-w-2xl">
-          <Kicker tone="paper">Rekomendasi mitigasi</Kicker>
+          <Kicker tone="paper">Mitigasi</Kicker>
           <h2 className="t-h2">Menjaga malam tetap gelap, dari danau sampai kota.</h2>
-          <p className="t-lead mt-5 text-ink-2">
-            Mitigasi mengikuti pola zona inti dan penyangga ala International Dark Sky Reserve. Makin dekat ke danau, makin ketat aturannya.
-          </p>
+          <p className="t-lead mt-5 text-ink-2">Penataan cahaya dibagi dalam tiga zona. Makin dekat ke danau, makin ketat aturannya.</p>
         </div>
         <div className="mt-10 space-y-4 md:space-y-5">
           <Zonasi />

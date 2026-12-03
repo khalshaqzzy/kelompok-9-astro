@@ -39,7 +39,11 @@ function Carousel() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
             className="group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-[28px] bg-night-3 ring-1 ring-white/10 sm:w-[46%] md:w-[31%]"
           >
-            <Img src={a.image} alt={a.title} className="absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-soft)] group-hover:scale-105" />
+            <Img
+              src={a.image}
+              alt={a.title}
+              className="absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-soft)] group-hover:scale-105"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
             <div className="absolute inset-x-5 bottom-5">
               <h3 className="text-[1.45rem] leading-[1.1] font-medium tracking-[-0.03em] text-star">{a.title}</h3>
@@ -50,8 +54,19 @@ function Carousel() {
       </div>
       <div className="mt-5 flex items-center gap-1.5" role="tablist" aria-label="Pilih kartu">
         {attractions.map((a, i) => (
-          <button key={a.key} role="tab" aria-selected={i === idx} aria-label={a.title} onClick={() => go(i)} className="grid h-8 place-items-center px-0.5">
-            <motion.span layout transition={spring} className={clsx("block h-1.5 rounded-full", i === idx ? "w-7 bg-star" : "w-1.5 bg-white/25")} />
+          <button
+            key={a.key}
+            role="tab"
+            aria-selected={i === idx}
+            aria-label={a.title}
+            onClick={() => go(i)}
+            className="grid h-8 place-items-center px-0.5"
+          >
+            <motion.span
+              layout
+              transition={spring}
+              className={clsx("block h-1.5 rounded-full", i === idx ? "w-7 bg-star" : "w-1.5 bg-white/25")}
+            />
           </button>
         ))}
       </div>
@@ -71,7 +86,7 @@ function Altitude() {
   return (
     <div className="panel-night rounded-[28px] p-5 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="t-h3">Ketinggian di langit Ranu Kumbolo</h3>
+        <h3 className="t-h3">Posisi objek di langit</h3>
         <Segmented
           label="Pilih objek"
           value={obj}
@@ -82,7 +97,12 @@ function Altitude() {
           ]}
         />
       </div>
-      <svg viewBox="0 0 320 180" className="mt-4 w-full" role="img" aria-label={`${obj === "galaksi" ? "Pusat galaksi" : "Awan Magellan Besar"} mencapai ketinggian sekitar ${alt} derajat`}>
+      <svg
+        viewBox="0 0 320 180"
+        className="mt-4 w-full"
+        role="img"
+        aria-label={`${obj === "galaksi" ? "Pusat galaksi" : "Awan Magellan Besar"} mencapai ketinggian sekitar ${alt} derajat`}
+      >
         <defs>
           <linearGradient id="skyglow" x1="0" x2="0" y1="1" y2="0">
             <stop offset="0" stopColor="#f0a456" stopOpacity=".45" />
@@ -104,9 +124,28 @@ function Altitude() {
         <path d="M0 160 C 40 128, 70 132, 100 150 L 100 160Z" fill="#0b1c22" />
         <path d="M230 160 C 260 140, 290 136, 320 150 L 320 160Z" fill="#0b1c22" />
         <line x1="0" x2="320" y1={cy} y2={cy} stroke="rgba(231,240,236,0.25)" />
-        <motion.line x1={cx} y1={cy} animate={{ x2: px, y2: py }} transition={spring} stroke="rgba(231,240,236,0.5)" strokeDasharray="3 3" />
-        <motion.circle animate={{ cx: px, cy: py }} transition={spring} r={obj === "galaksi" ? 10 : 7} fill={obj === "galaksi" ? "#f3e7cf" : "#cfe2ef"} opacity=".95" />
-        <motion.circle animate={{ cx: px, cy: py }} transition={spring} r="22" fill={obj === "galaksi" ? "#f3e7cf" : "#cfe2ef"} opacity=".12" />
+        <motion.line
+          x1={cx}
+          y1={cy}
+          animate={{ x2: px, y2: py }}
+          transition={spring}
+          stroke="rgba(231,240,236,0.5)"
+          strokeDasharray="3 3"
+        />
+        <motion.circle
+          animate={{ cx: px, cy: py }}
+          transition={spring}
+          r={obj === "galaksi" ? 10 : 7}
+          fill={obj === "galaksi" ? "#f3e7cf" : "#cfe2ef"}
+          opacity=".95"
+        />
+        <motion.circle
+          animate={{ cx: px, cy: py }}
+          transition={spring}
+          r="22"
+          fill={obj === "galaksi" ? "#f3e7cf" : "#cfe2ef"}
+          opacity=".12"
+        />
         <text x={cx} y={cy + 16} textAnchor="middle" className="fill-night-muted text-[9px]">
           cakrawala
         </text>
@@ -114,7 +153,7 @@ function Altitude() {
       <p className="t-display t-num mt-1 text-[3rem]">≈ {alt}°</p>
       <p className="t-small mt-1 text-star-2">
         {obj === "galaksi"
-          ? "Saat transit di lintang ±8° LS, pusat galaksi berada tinggi dan jauh dari skyglow cakrawala."
+          ? "Di lintang ±8° LS, pusat galaksi melintas tinggi, jauh dari skyglow cakrawala."
           : "Hanya mencapai sekitar 28°, sehingga mudah terhalang punggungan bukit dan pendaran kota."}
       </p>
     </div>
@@ -123,13 +162,18 @@ function Altitude() {
 
 export function Potensi() {
   return (
-    <section id="potensi" data-section="potensi" data-theme="night" className="night relative overflow-hidden bg-night pb-24 text-star md:pb-36">
+    <section
+      id="potensi"
+      data-section="potensi"
+      data-theme="night"
+      className="night relative overflow-hidden bg-night pb-24 text-star md:pb-36"
+    >
       <div className="wrap">
         <div className="max-w-2xl">
           <Kicker>Potensi astrowisata</Kicker>
-          <h2 className="t-h2">Yang bisa dinikmati di tepi Ranu Kumbolo.</h2>
+          <h2 className="t-h2">Yang bisa dilihat di Ranu Kumbolo.</h2>
           <p className="t-lead mt-5 text-star-2">
-            Langit Bortle 4 memungkinkan Bima Sakti terlihat jelas dengan mata telanjang. Musim kemarau membawa langit cerah sekaligus posisi pusat galaksi yang tinggi.
+            Di langit Bortle 4, Bima Sakti tampak jelas tanpa alat. Musim kemarau memberi langit cerah dan posisi pusat galaksi yang tinggi.
           </p>
         </div>
         <Carousel />
@@ -137,8 +181,7 @@ export function Potensi() {
         <div className="mt-16 grid gap-4 md:grid-cols-[1fr_1fr] md:gap-5">
           <Altitude />
           <div className="panel-night rounded-[28px] p-5 md:p-7">
-            <h3 className="t-h3">Kendalanya ada di sisi operasional</h3>
-            <p className="t-small mt-1 text-night-muted">Berdasarkan pengumuman resmi Balai Besar TNBTS 2025–2026</p>
+            <h3 className="t-h3">Kendala operasional</h3>
             <ul className="mt-5 grid gap-2">
               {constraints.map((c) => (
                 <li key={c.title} className="flex gap-3 rounded-2xl bg-white/[0.035] p-3.5 ring-1 ring-white/[0.05]">

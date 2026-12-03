@@ -32,4 +32,7 @@ export const deco = {
   ring: d("atlas-ring"),
   grid: d("atlas-grid"),
   compass: d("atlas-compass"),
+  /** Plat atlas Ranu Kumbolo (dekoratif) untuk pembuka Kawasan: desktop 2800×1200, ponsel 1200×1200. */
+  plate: d("ranu-kumbolo-plate"),
+  plateM: d("ranu-kumbolo-plate-m"),
 };

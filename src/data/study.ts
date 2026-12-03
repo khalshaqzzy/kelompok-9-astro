@@ -11,24 +11,24 @@ export const sites = {
     id: "rk" as const,
     name: "Ranu Kumbolo",
     region: "Taman Nasional Bromo Tengger Semeru, Jawa Timur",
-    role: "Kawasan studi utama",
+    role: "Lokasi utama",
     lat: -8.04633,
     lon: 112.92328,
     elevation: 2461,
     note:
-      "Danau di cekungan pegunungan yang hanya bisa dicapai dengan berjalan kaki lewat jalur pendakian Semeru dari Desa Ranupani.",
+      "Danau di cekungan pegunungan. Aksesnya hanya jalan kaki lewat jalur pendakian Semeru dari Desa Ranupani.",
     image: "/images/hero-dusk.jpg",
   },
   ruteng: {
     id: "ruteng" as const,
     name: "TWA Ruteng",
     region: "Manggarai, Nusa Tenggara Timur",
-    role: "Kawasan pembanding",
+    role: "Pembanding",
     lat: -8.60865,
     lon: 120.46525,
     elevation: 1157,
     note:
-      "Hutan pegunungan seluas sekitar 32.245 ha di Flores. Titik sampelnya berada dekat permukiman Kota Ruteng.",
+      "Hutan pegunungan seluas sekitar 32.245 ha di Flores, dengan titik sampel dekat Kota Ruteng.",
     image: "/images/ruteng.jpg",
   },
 };
@@ -52,11 +52,11 @@ export const lpm = {
     ],
   },
   ruteng: {
-    epoch: "2012 (estimasi 2025)",
+    epoch: "2012",
     sqm: 21.71,
     sqm2025: 21.44,
     bortle: "3 → 4",
-    bortleNote: "Kelas 3 (2012), estimasi kelas 4 (2025)",
+    bortleNote: "Kelas 3 (2012), estimasi 4 (2025)",
     bTotal: 0.223,
     bArtif: 51.9,
     ratio: 0.303,
@@ -124,10 +124,10 @@ export const gan = {
   },
   ruteng: { radius: 150, nearestKm: 173, nearestName: "Magepanda", nusaTenggara: 16 },
   reasons: [
-    { title: "Lokasinya berbeda", body: "Tidak ada observasi di Ranu Kumbolo. Pengamatan terdekat berjarak 10–45 km, di ketinggian 50–1.100 m dan dekat permukiman, sedangkan titik satelit berada di 2.461 mdpl." },
-    { title: "Hubungannya tidak linear", body: "Kemampuan mata menangkap bintang juga bergantung pada transparansi atmosfer dan penglihatan tiap pengamat (Cinzano dkk., 2001)." },
+    { title: "Lokasinya berbeda", body: "Tidak ada laporan dari Ranu Kumbolo. Pengamatan terdekat berjarak 10–45 km di ketinggian 50–1.100 m dekat permukiman, bukan di 2.461 mdpl." },
+    { title: "Hubungannya tidak linear", body: "Kemampuan mata melihat bintang juga bergantung pada kejernihan atmosfer dan penglihatan tiap orang." },
     { title: "Kondisi pengamatan", body: "Nilai LM dipengaruhi fase Bulan, awan tipis, dan adaptasi gelap. Model satelit menggambarkan malam tanpa Bulan di arah zenit." },
-    { title: "Sampelnya kecil", body: "Hanya ada 3–6 nilai LM yang valid, dan 7 nilai LM = 0 tidak dapat ditafsirkan." },
+    { title: "Sampelnya kecil", body: "Hanya ada 3–6 laporan yang valid, sementara 7 laporan bernilai LM = 0 tidak bisa dipakai." },
   ],
 };
 
@@ -142,8 +142,8 @@ export const projection = {
 export const attractions = [
   { key: "galaksi", title: "Pusat galaksi setinggi 69°", body: "Di lintang 8° LS, inti Bima Sakti melintas tinggi di langit selama musim kemarau.", image: "/images/card-galaksi.jpg" },
   { key: "danau", title: "Langit di permukaan danau", body: "Pada malam tanpa angin, Ranu Kumbolo memantulkan bintang seperti cermin.", image: "/images/night-milkyway-m.jpg" },
-  { key: "meteor", title: "Hujan meteor musim kemarau", body: "Eta Aquariid dan Delta Aquariid Selatan jatuh pada bulan-bulan yang sama dengan musim pendakian.", image: "/images/card-meteor.jpg" },
-  { key: "embun", title: "Embun beku di puncak kemarau", body: "Ranupani dan Ranu Kumbolo rutin diselimuti frost saat malam paling dingin dan paling cerah.", image: "/images/card-embun.jpg" },
+  { key: "meteor", title: "Hujan meteor musim kemarau", body: "Eta Aquariid dan Delta Aquariid Selatan terjadi bersamaan dengan musim pendakian.", image: "/images/card-meteor.jpg" },
+  { key: "embun", title: "Embun beku di puncak kemarau", body: "Ranupani dan Ranu Kumbolo sering diselimuti embun beku pada malam yang paling dingin dan cerah.", image: "/images/card-embun.jpg" },
   { key: "kalender", title: "Kalender langit Tengger", body: "Kalender lunisolar Tengger menentukan Yadnya Kasada saat purnama dan Unan-unan setiap lima tahun.", image: "/images/card-kalender.jpg" },
 ];
 
@@ -151,8 +151,8 @@ export const constraints = [
   { title: "Hanya jalan kaki", body: "Ranu Kumbolo dicapai lewat jalur pendakian Semeru dari Ranupani." },
   { title: "Kuota 200 orang per hari", body: "Durasi 2 hari 1 malam dengan batas akhir di Ranu Kumbolo." },
   { title: "Pemandu wajib", body: "Setiap rombongan didampingi pemandu terdaftar (PPGST)." },
-  { title: "Jalur bisa ditutup", body: "Penutupan sementara dilakukan untuk cuaca atau keperluan adat Desa Ranupani." },
-  { title: "Hanya tenda", body: "Belum ada akomodasi lain di lokasi." },
+  { title: "Jalur bisa ditutup", body: "Bisa ditutup sewaktu-waktu karena cuaca atau keperluan adat Desa Ranupani." },
+  { title: "Hanya tenda", body: "Belum ada penginapan di lokasi." },
   { title: "Dingin ekstrem dan Semeru", body: "Risiko utama adalah hipotermia dan aktivitas vulkanik." },
 ];
 
@@ -161,7 +161,7 @@ export const constraints = [
  * Catatan laporan: skor masih usulan berbasis data sekunder dan perlu disepakati kelompok.
  */
 export const criteria = [
-  { key: "musim", name: "Kondisi musim tahunan", weight: 10, group: "lingkungan", rk: 3, ruteng: 3, basis: "Ranu Kumbolo: iklim regional basah, skor sementara. Ruteng: 3 bulan kering." },
+  { key: "musim", name: "Kondisi musim tahunan", weight: 10, group: "lingkungan", rk: 3, ruteng: 3, basis: "Ranu Kumbolo: iklim regional basah. Ruteng: 3 bulan kering." },
   { key: "cuaca", name: "Kondisi cuaca harian", weight: 8, group: "lingkungan", rk: 3, ruteng: 2, basis: "Malam kemarau cerah di Ranu Kumbolo. Ruteng: 174 hari hujan per tahun." },
   { key: "akses", name: "Akses", weight: 8, group: "operasional", rk: 2, ruteng: 4, basis: "Jalan kaki berkuota, dibanding jalan raya Trans Flores." },
   { key: "cahaya", name: "Polusi cahaya", weight: 15, group: "lingkungan", rk: 3, ruteng: 3, basis: "SQM 21,47 dibanding ≈ 21,44 (titik Ruteng dekat kota)." },
@@ -179,7 +179,7 @@ export type CriterionKey = (typeof criteria)[number]["key"];
 
 /** Skenario "bagaimana jika" yang dibahas di subbab 4.7. */
 export const scenarios = [
-  { id: "pemandu", site: "rk" as SiteId, label: "Latih pemandu PPGST dalam interpretasi astronomi", key: "pemandu" as CriterionKey, to: 4 },
+  { id: "pemandu", site: "rk" as SiteId, label: "Latih pemandu PPGST soal astronomi", key: "pemandu" as CriterionKey, to: 4 },
   { id: "fasilitas", site: "rk" as SiteId, label: "Sediakan fasilitas pengamatan sederhana", key: "fasilitas" as CriterionKey, to: 3 },
   { id: "titik", site: "ruteng" as SiteId, label: "Ukur dari titik yang lebih jauh dari kota", key: "cahaya" as CriterionKey, to: 4 },
 ];
@@ -223,9 +223,9 @@ export const zones = [
 
 export const supportSteps = [
   { title: "Pantau langitnya", body: "Pasang stasiun SQM permanen dan ajak pendaki serta PPGST melapor ke Globe at Night, termasuk di Ruteng." },
-  { title: "Latih pemandunya", body: "Pelatihan interpretasi astronomi bagi pemandu lokal." },
-  { title: "Kemas cerita langit Tengger", body: "Etnoastronomi dikembangkan bersama tokoh adat, sesuai aturan adat." },
-  { title: "Tuju status dunia", body: "Dalam jangka panjang, jajaki status International Dark Sky Park atau Reserve untuk TNBTS." },
+  { title: "Latih pemandunya", body: "Latih pemandu lokal untuk interpretasi astronomi." },
+  { title: "Kemas cerita langit Tengger", body: "Kembangkan etnoastronomi bersama tokoh adat." },
+  { title: "Sertifikasi langit gelap", body: "Dalam jangka panjang, jajaki status International Dark Sky Park atau Reserve untuk TNBTS." },
 ];
 
 export const recommendations = [
@@ -271,13 +271,10 @@ export const market = {
 };
 
 export const methodSteps = [
-  "Rumusan masalah dan tujuan studi",
-  "Penetapan lokasi, kriteria, dan sumber data",
-  "Pengumpulan dan pemeriksaan cakupan data",
-  "Evaluasi lingkungan (kualitas langit, dampak ekologis) dan penilaian astrowisata (potensi, kesiapan destinasi)",
-  "Integrasi dalam matriks kelayakan",
-  "Penilaian kelayakan destinasi",
-  "Rekomendasi pengembangan dan mitigasi polusi cahaya",
+  "Pengumpulan data: Light Pollution Map, Globe at Night, dan sumber sekunder",
+  "Evaluasi kualitas langit dan kajian pustaka dampak ALAN pada satwa",
+  "Penilaian kelayakan 12 kriteria untuk Ranu Kumbolo dan TWA Ruteng",
+  "Penyusunan rekomendasi mitigasi cahaya dan paket astrowisata",
 ];
 
 export const limitations = [

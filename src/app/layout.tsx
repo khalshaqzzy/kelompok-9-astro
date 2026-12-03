@@ -18,9 +18,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Malam Langit Semeru · Studi Kelayakan Astrowisata Ranu Kumbolo",
+  title: "Malam Langit Semeru, Studi Kelayakan Astrowisata Ranu Kumbolo",
   description:
-    "Seberapa gelap langit Ranu Kumbolo, seberapa cepat ia memudar, dan apakah layak menjadi destinasi astrowisata. Proyek kolaborasi AS3106 × AS3107, Kelompok 9.",
+    "Studi kelayakan astrowisata Ranu Kumbolo: kualitas langit malam, laju polusi cahaya, dan cara menjaganya.",
   openGraph: {
     title: "Malam Langit Semeru",
     description: "Studi kelayakan astrowisata Ranu Kumbolo, dengan TWA Ruteng sebagai pembanding.",

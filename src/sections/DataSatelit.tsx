@@ -172,10 +172,6 @@ function Timeline({ site }: { site: SiteId }) {
           <dd className="t-num mt-0.5 text-[1.1rem] font-medium tracking-[-0.015em] text-lamp">{fmt(delta, 2)}</dd>
         </div>
       </dl>
-      <p className="t-caption mt-3 text-night-muted">
-        Garis putus-putus tipis: kawasan lain sebagai pembanding. Nilai per tahun dibaca dari grafik Light Pollution Map (±0,01). SQM yang
-        turun berarti langit makin terang.
-      </p>
     </div>
   );
 }
@@ -294,16 +290,18 @@ export function DataSatelit() {
 
   return (
     <section id="data" data-section="data" data-theme="night" className="night relative pb-24 text-star md:pb-36">
-      <Deco src={deco.band} className="inset-x-0 -bottom-48 h-[420px] -scale-x-100" imgClassName="object-cover" opacity={0.32} blend="screen" />
+      <Deco
+        src={deco.band}
+        className="inset-x-0 -bottom-48 h-[420px] -scale-x-100"
+        imgClassName="object-cover"
+        opacity={0.32}
+        blend="screen"
+      />
       <div className="wrap relative">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <Kicker>Data satelit Light Pollution Map</Kicker>
+            <Kicker>Data satelit</Kicker>
             <h2 className="t-h2">Gelap di atas kepala, terang di cakrawala.</h2>
-            <p className="t-lead mt-5 text-star-2">
-              Model kecerlangan langit berbasis citra satelit malam memberi angka untuk setiap titik sampel, plus gambaran dari arah mana
-              cahaya kota datang.
-            </p>
           </div>
           <Segmented
             label="Pilih kawasan"
@@ -320,7 +318,7 @@ export function DataSatelit() {
         <div className="mt-10 grid gap-5 md:grid-cols-12">
           {/* Angka utama */}
           <div className="panel-night rounded-[24px] p-6 md:col-span-5 md:p-7">
-            <p className="t-small text-star-2">SQM zenit, epok {d.epoch}</p>
+            <p className="t-small text-star-2">SQM zenit, {d.epoch}</p>
             <p className="t-display t-num mt-3 text-[clamp(4.5rem,18vw,7.25rem)]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -359,7 +357,12 @@ export function DataSatelit() {
 
           {/* All-sky + narasi dalam satu kartu lebar */}
           <div className="panel-night relative overflow-hidden rounded-[24px] md:col-span-12">
-            <Deco src={deco.warm} className="inset-x-[-10%] top-[4%] h-[42%] md:top-auto md:right-auto md:bottom-[-30%] md:h-[80%] md:w-[60%]" opacity={0.45} blend="screen" />
+            <Deco
+              src={deco.warm}
+              className="inset-x-[-10%] top-[4%] h-[42%] md:top-auto md:right-auto md:bottom-[-30%] md:h-[80%] md:w-[60%]"
+              opacity={0.45}
+              blend="screen"
+            />
             <div className="relative grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div className="px-5 pt-6 pb-8 md:border-r md:border-white/[0.08] md:px-8 md:pt-8 md:pb-10">
                 <p className="t-small text-star-2">Diagram all-sky</p>
@@ -377,14 +380,13 @@ export function DataSatelit() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <p className="t-small font-medium text-lamp">{d.skyglow}</p>
-                    <h3 className="mt-2 text-[1.6rem] leading-[1.1] font-medium tracking-[-0.03em] md:text-[2rem]">
+                    <h3 className="text-[1.6rem] leading-[1.1] font-medium tracking-[-0.03em] md:text-[2rem]">
                       {isRk ? "Dikepung dari segala arah." : "Satu kubah cahaya yang terisolasi."}
                     </h3>
                     <p className="t-body mt-4 text-star-2">
                       {isRk
-                        ? "Elevasi 2.461 mdpl menipiskan kolom udara di atas pengamat, sehingga zenit masih relatif gelap. Tetapi cincin merah di tepi diagram menunjukkan skyglow dari Malang–Batu, Pasuruan–Probolinggo, dan Lumajang merambat masuk di hampir semua arah mata angin pada sudut rendah."
-                        : "Pada data 2012, pendaran merah hanya terkonsentrasi tipis di sisi cakrawala yang mengarah ke Kota Ruteng. Sebagian besar kubah langit masih biru dan hijau. Namun cahayanya tumbuh lebih cepat, +7,16% per tahun, sehingga pada 2025 SQM di titik ini turun ke sekitar 21,44, hampir setara Ranu Kumbolo."}
+                        ? "Di ketinggian 2.461 mdpl, udara di atas pengamat tipis sehingga zenit masih cukup gelap. Namun cincin merah di tepi diagram menunjukkan skyglow dari Malang–Batu, Pasuruan–Probolinggo, dan Lumajang masuk dari hampir semua arah di sudut rendah."
+                        : "Pada 2012, pendaran merah hanya tampak tipis ke arah Kota Ruteng. Sebagian besar langit masih gelap. Namun cahayanya tumbuh +7,16% per tahun, sehingga pada 2025 SQM-nya turun ke sekitar 21,44, hampir setara Ranu Kumbolo."}
                     </p>
 
                     <p className="t-caption mt-6 mb-2 text-night-muted">Sumber skyglow utama</p>
@@ -402,30 +404,19 @@ export function DataSatelit() {
                       ))}
                     </ul>
 
-                    <p className="mt-6 border-l-2 border-lamp/60 pl-4 font-serif text-[1.08rem] leading-snug text-star">
-                      {isRk
-                        ? "Cahaya buatan sudah menambah sekitar 63% kecerlangan di atas langit alami di arah zenit."
-                        : "Pola sebaran sumber cahaya ternyata sama pentingnya dengan nilai SQM di zenit: satu arah lebih mudah dimitigasi."}
-                    </p>
+                    {!isRk && (
+                      <p className="mt-6 border-l-2 border-lamp/60 pl-4 font-serif text-[1.08rem] leading-snug text-star">
+                        Sumber cahaya dari satu arah jauh lebih mudah dimitigasi.
+                      </p>
+                    )}
                   </motion.div>
                 </AnimatePresence>
                 <Disclosure title="Bagaimana angka ini diperoleh" className="mt-6">
-                  <div className="t-body space-y-3 text-[0.98rem] text-star-2">
-                    <p>
-                      <span className="font-medium text-star">Akuisisi.</span> Nilai piksel diambil dari lapisan Sky Brightness Light
-                      Pollution Map pada satu titik sampel di tiap kawasan. Lapisan ini adalah estimasi model, bukan pengukuran SQM
-                      langsung.
-                    </p>
-                    <p>
-                      <span className="font-medium text-star">Pengolahan.</span> Ranu Kumbolo dibaca pada epok 2025, Ruteng pada epok 2012.
-                      Agar setara, nilai Ruteng 2025 diestimasi dari kurva tren tahunan. Rasio R = B<sub>buatan</sub> / B<sub>alami</sub>{" "}
-                      dengan latar alami 0,171 mcd/m².
-                    </p>
-                    <p>
-                      <span className="font-medium text-star">Interpretasi.</span> Peta spasial dan diagram all-sky dibaca secara kualitatif
-                      untuk mengenali pusat kota sumber skyglow dan arah dominannya.
-                    </p>
-                  </div>
+                  <p className="t-body text-[0.98rem] text-star-2">
+                    Nilai diambil dari lapisan Sky Brightness Light Pollution Map pada satu titik di tiap kawasan. Ini estimasi model, bukan
+                    pengukuran SQM langsung. Karena Ranu Kumbolo dibaca pada 2025 dan Ruteng pada 2012, nilai Ruteng 2025 diestimasi dari
+                    tren tahunannya, dengan latar alami 0,171 mcd/m².
+                  </p>
                 </Disclosure>
               </div>
             </div>

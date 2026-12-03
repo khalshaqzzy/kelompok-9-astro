@@ -14,19 +14,19 @@ const params = [
     abbr: "SQM",
     name: "Kecerlangan langit",
     unit: "mag/arcsec²",
-    body: "Diukur dengan Sky Quality Meter. Skalanya terbalik: makin besar angkanya, makin gelap langitnya. Langit alami sekitar 22.",
+    body: "Diukur dengan Sky Quality Meter. Makin besar angkanya, makin gelap langitnya; langit alami sekitar 22.",
   },
   {
     abbr: "Bortle",
     name: "Kelas 1 sampai 9",
     unit: "visual",
-    body: "Klasifikasi dari pengamatan mata: seberapa jelas Bima Sakti, berapa banyak bintang, dan objek redup apa yang masih tampak.",
+    body: "Skala visual berdasarkan kejelasan Bima Sakti, jumlah bintang, dan objek redup yang masih tampak.",
   },
   {
     abbr: "NELM",
     name: "Magnitudo batas mata telanjang",
     unit: "magnitudo",
-    body: "Bintang paling redup yang masih terlihat tanpa alat. Makin besar nilainya, makin redup bintang yang tertangkap mata.",
+    body: "Bintang paling redup yang masih terlihat tanpa alat. Makin besar angkanya, makin banyak bintang redup yang tampak.",
   },
 ];
 
@@ -53,10 +53,6 @@ export function Membaca() {
           <div>
             <Kicker>Cara membaca langit</Kicker>
             <h2 className="t-h2">Seberapa gelap yang disebut gelap?</h2>
-            <p className="t-lead mt-5 text-star-2">
-              Kualitas langit malam dinilai dengan tiga ukuran yang saling melengkapi. Satu kuantitatif, satu visual, satu dari batas
-              kemampuan mata.
-            </p>
           </div>
 
           <div className="panel-night relative overflow-hidden rounded-[28px] p-3 md:col-start-2 md:row-span-2 md:row-start-1 md:p-5">
@@ -188,9 +184,6 @@ export function Membaca() {
                 </dl>
               </motion.div>
             </AnimatePresence>
-            <p className="t-caption mt-3 px-1 pb-1 text-night-muted">
-              Simulasi ilustratif. Ambang SQM mengikuti Light Pollution Map, NELM mengikuti Bortle (2001).
-            </p>
           </div>
 
           <dl className="md:col-start-1 md:row-start-2">

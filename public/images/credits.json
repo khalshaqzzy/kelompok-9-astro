@@ -112,11 +112,11 @@
     "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
   },
   {
-    "file": "data/geo.ts",
-    "title": "Garis pantai Jawa Timur sampai Flores (peta lintang Kawasan)",
-    "author": "Natural Earth",
-    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
-    "license": "Domain publik (Natural Earth)",
-    "modifications": "Dipotong ke 109,5–123,5° BT dan 5,4–11,4° LS, disederhanakan (Douglas–Peucker), diproyeksikan ekuirektangular menjadi path SVG."
+    "file": "gen/deco/ranu-kumbolo-plate.webp (serta -sm dan -m)",
+    "title": "Plat malam Ranu Kumbolo",
+    "author": "Ilustrasi cat air dibuat dengan ImageGen di atas relief Mapzen Terrain Tiles (SRTM dan GMTED2010 courtesy of the U.S. Geological Survey). Garis pantai danau © kontributor OpenStreetMap.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Data relief domain publik; garis pantai danau di bawah Open Database License (https://www.openstreetmap.org/copyright)",
+    "modifications": "Relief dan kontur diproyeksikan ke plat lokal yang diputar (selatan ke kanan atas), lalu dilukis ulang sebagai cat air malam."
   }
 ]

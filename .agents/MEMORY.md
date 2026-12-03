@@ -39,6 +39,15 @@ _Last updated: 2026-12-03_
 ## Decisions (2026-12-04)
 
 - **Night-section redesign:** the scope was Kawasan, Membaca, Data satelit and Warga. Decoration mixes watercolour on dark with star-atlas etching, as the user chose.
+- **Kawasan opener:** the owner removed the Java–Flores comparison map. The opener is now a purely decorative ImageGen plate of Ranu Kumbolo only. Do not reintroduce a two-site map.
+- **Copy tone (2026-12-04):** the owner wants natural, concise and non-marketing Indonesian, with no "clarification" text. That rules out:
+  - chart-reading captions
+  - "simulasi ilustratif" disclaimers
+  - inline citations in UI copy (the bibliography stays in the footer)
+  - UI instructions such as "geser tahunnya", "coba terapkan" or "pilih salah satu"
+  - the course, campus and semester line
+  
+  Gemini 4 Neon reviewed the copy and its suggestions were applied after a fact check. Weights are still mentioned in Kelayakan, and the closing line became "Langit gelap mudah hilang dan sulit dikembalikan."
 - **Darker night:** the user asked whether these sections should be darker. We agreed on a gradual darkening (`.night-descent`), from #0a1a22 to #050d12, never pure black.
 
 ## Gotchas (learned the hard way)

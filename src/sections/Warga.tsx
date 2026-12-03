@@ -374,11 +374,10 @@ export function Warga() {
       <div className="wrap relative">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
           <div className="max-w-2xl">
-            <Kicker>Sains warga Globe at Night, 2020–2025</Kicker>
-            <h2 className="t-h2">Apa yang dilihat mata warga?</h2>
+            <Kicker>Globe at Night, 2020–2025</Kicker>
+            <h2 className="t-h2">Apa yang dilihat warga?</h2>
             <p className="t-lead mt-5 text-star-2">
-              Pengamat membandingkan rasi bintang di langit dengan peta bintang bermagnitudo 1 sampai 7, lalu melaporkan bintang paling
-              redup yang masih terlihat.
+              Warga mencocokkan langit dengan peta bintang bermagnitudo 1–7, lalu melaporkan bintang paling redup yang masih terlihat.
             </p>
           </div>
           <dl className="strip-night grid-cols-2 md:min-w-[340px]">
@@ -405,28 +404,20 @@ export function Warga() {
               ["Rata-rata LM, 25 km", fmt(gan.rk.r25.mean, 2), `${gan.rk.r25.valid} laporan`],
               ["Rata-rata LM, 50 km", fmt(gan.rk.r50.mean, 2), `${gan.rk.r50.valid} valid`],
             ]}
-            foot={
-              <p className="t-caption mt-3 flex items-start gap-2 text-night-muted">
-                <span className="mt-1 inline-block size-2.5 shrink-0 rounded-full border border-dashed border-white/50" />
-                {gan.rk.r50.zero} laporan bernilai LM = 0 di sisi barat, tidak dapat ditafsirkan. Arah titik lainnya ilustratif, jaraknya
-                sesuai data.
-              </p>
-            }
           >
-            Tiga belas laporan tersebar 10–45 km dari Bromo. Angka di tiap titik adalah magnitudo batas (LM) yang dicatat pengamat.
+            Tersebar 10–45 km dari Bromo. Angka di tiap titik menunjukkan magnitudo batas (LM).
           </RadarCard>
           <RadarCard
             kind="ruteng"
             place="Sekitar Ruteng"
             count="0 laporan"
-            title="Tak satu pun laporan dalam 150 km."
+            title="Belum ada laporan dalam radius 150 km."
             stats={[
               ["Laporan terdekat", `${gan.ruteng.nearestKm}`, `km, ${gan.ruteng.nearestName}`],
               ["Seluruh Nusa Tenggara", `${gan.ruteng.nusaTenggara}`, "observasi"],
             ]}
           >
-            Ketiadaan data ini sendiri adalah temuan: kawasan ini belum tersentuh partisipasi warga, dan menjadi alasan untuk mendorong
-            kampanye pengamatan di sana.
+            Belum ada warga yang melapor di sekitar Ruteng. Ini jadi alasan untuk memulai kampanye pengamatan di sana.
           </RadarCard>
         </div>
 
@@ -439,9 +430,8 @@ export function Warga() {
               Mengapa angka warga jauh lebih rendah?
             </h3>
             <p className="t-body mt-4 text-star-2">
-              Rata-rata LM 2,7–3,3 setara langit perkotaan terang. Ini tidak berarti data satelit keliru. Light Pollution Map tetap menjadi
-              dasar kuantitatif utama, dan laporan warga dibaca sebagai indikasi bahwa permukiman di sekeliling TNBTS sudah berlangit
-              terang.
+              Rata-rata LM 2,7–3,3 setara langit kota yang terang. Ini bukan berarti data satelit salah, melainkan tanda bahwa permukiman di
+              sekeliling TNBTS sudah terang.
             </p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
