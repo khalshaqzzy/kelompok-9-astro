@@ -48,10 +48,10 @@ The visual arc runs from **paper (dusk) to night and back to paper (dawn)**. The
 |---|----|-------|---------|---------------------------|
 | 01 | `awal` | paper | Hero | Title "Malam / Langit / Semeru"; lead sentence with inline chips (2.461 mdpl, Bortle 4); CTAs to `#senja` and `#kelayakan`; watercolour bouquet reveal (the single orchestrated load moment) |
 | 02 | `senja` | night | Mengapa langit gelap | 520svh sticky scroll story: a clip-path window opens and dusk crossfades to the Milky Way; ferns turn to silhouettes; 4 statistics (80%, 1 dari 3, 7–10%, Bosscha); closing line |
-| 03 | `kawasan` | night | Dua kawasan | Latitude strip 110–123° BT; two site cards (Ranu Kumbolo, TWA Ruteng) with elevation, coordinates and notes |
-| 04 | `membaca` | night | Membaca langit | Definitions of SQM, Bortle and NELM; canvas sky dome driven by Bortle classes 1–9 |
-| 05 | `data` | night | Data satelit | Toggle between the two sites; SQM counter; ratio bar; SQM timeline 2012–2025 with scrubbing; all-sky dome showing source directions; methodology disclosure |
-| 06 | `warga` | night | Pengamatan warga | Globe at Night radar (13 observations around Bromo; none within 150 km of Ruteng); 4 reasons in disclosures |
+| 03 | `kawasan` | night | Dua kawasan | A decorative ImageGen "atlas plate" of Ranu Kumbolo at night (`deco.plate` and `deco.plateM`), drawn from real terrain and an OSM shoreline and rotated with south to the upper right. It has no labels or data, by owner request: there is no Java–Flores comparison visual. Two site cards follow, with a 3-cell stat strip (elevation, SQM, Bortle), notes and coordinates |
+| 04 | `membaca` | night | Membaca langit | Definitions of SQM, Bortle and NELM; generated sky dome per Bortle class inside an atlas ring; one continuous dark-to-lamp Bortle track with markers for both sites. On mobile the dome comes before the definitions |
+| 05 | `data` | night | Data satelit | Toggle between the two sites; SQM counter; ratio bar; responsive SQM timeline 2012–2025 (pixel-sized via ResizeObserver) with a 2012/2025/change strip; one wide card combining the all-sky dome (atlas ring, sky-view compass), narrative, list of skyglow sources and methodology disclosure |
+| 06 | `warga` | night | Pengamatan warga | Global and Indonesia report counts beside the heading; two matching radar cards (13 observations around Bromo; none within 150 km of Ruteng) with stat strips; "Kesenjangan magnitudo" scale comparing citizen LM 2,7–3,3 with the expected 6,1–6,5; 4 reasons as always-open icon cards |
 | 07 | `proyeksi` | night | Satu dekade lagi | Full-screen star field over hills; year slider 2012–2045 with play button; SQM, R and Bortle readouts; assumptions |
 | 08 | `satwa` | night | Satwa malam | ALAN impacts (Sanders 2021); scene toggle between regional skyglow and local light; herbarium cards (macan tutul jawa, celepuk flores) |
 | 09 | `potensi` | night | Daya tarik | Snap carousel of 5 attractions; altitude chart (galactic centre 69°, LMC 28°); operational constraints |
@@ -87,6 +87,15 @@ These are a baseline only. The target is more polished than all three.
 **Type classes:** `.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-body`, `.t-small`, `.t-num`
 
 **Surfaces and textures:** `.panel-paper`, `.panel-night`, `.grain`, `.wrap` (max 1200 px; gutter 20 px, or 40 px at ≥768 px)
+
+**Night surfaces (tiered, inspired by cal.com and weaveos.com tokens)**
+- `.panel-night`: the main card on the night background.
+- `.tile-night`: a second, lighter surface inside a card, with a 1px inset ring and a top highlight.
+- `.well-night`: a darker inset for charts, maps and radars.
+- `.strip-night`: a divided stat strip (`.strip-stack` for vertical lists).
+- `.t-caption`: 0.78rem, the smallest text size allowed on night sections.
+- `.night-descent`: wraps Kawasan → Warga in `page.tsx`. The background darkens from `night` #0a1a22 to `night-deep` #050d12, and the Proyeksi top fade starts from `night-deep`.
+- Radius scale on these sections: cards 24px, inner surfaces 16–18px, buttons and segments 12px, chips full.
 
 **Custom variant:** `tall-desk` means ≥1280 px wide and ≥860 px tall. On those screens the hero bouquet is pinned to the bottom of the first screen; everywhere else it flows below the text.
 
@@ -180,6 +189,11 @@ These are a baseline only. The target is more polished than all three.
 - `zonasi/zonasi-inti|penyangga|luar`: the zoning map with one zone highlighted.
 - `satwa/satwa-regional|lokal`: the ALAN scene in its two states.
 - `lampu/`: 10 lamp states. `lamp-s{shield}-w{warm}-d{dim}` gives 8, plus `lamp-off-s{shield}` for the timer.
+- `deco/`: decoration for the night sections, loaded through `<Deco>` (`src/components/Deco.tsx`; hidden when a file is missing). The paths are `deco.*` in `assets.ts`.
+  - Watercolour on dark: `wash-night-band` (section seams), `wash-night-warm` (behind the all-sky dome), `wash-night-blot` (behind the radars), `fern-night-left` and `fern-night-right` (gutters, desktop only), `flower-night`.
+  - Star-atlas etching, drawn procedurally from real star coordinates: `atlas-crux`, `atlas-scorpius`, `atlas-ring` (around the sky domes), `atlas-grid` (behind the Kawasan header), `atlas-compass`.
+  - `atlas-ring` uses sky-view orientation, with T (east) on the left. The T and B glyphs were swapped after generation. Notes are in `.agents/gen-notes/deco/`.
+- `ranu-kumbolo-plate(-sm|-m).webp`: the Kawasan opener plate. Credits are in `credits.json`, and notes in `.agents/gen-notes/kawasan/plate.md`.
 
 ## 9. Acceptance criteria
 

@@ -14,7 +14,7 @@ const fauna = [
     name: "Macan tutul jawa",
     latin: "Panthera pardus melas",
     where: "TNBTS",
-    body: "Predator puncak terakhir di Pulau Jawa, subspesies endemik yang sudah tertekan perburuan, hilangnya habitat, dan berkurangnya mangsa.",
+    body: "Predator puncak terakhir di Jawa. Subspesies endemik ini sudah tertekan perburuan, hilangnya habitat, dan berkurangnya mangsa.",
     tilt: -2,
   },
   {
@@ -37,8 +37,8 @@ const sources = {
   lokal: {
     title: "Cahaya lokal",
     from: "Senter, lampu tenda, dan Desa Ranupani",
-    traits: ["Terang di jarak dekat", "Tepat di habitat tepi danau", "Sepenuhnya bisa diatur pengelola"],
-    body: "Dengan kuota hingga 200 pendaki per hari di satu cekungan danau, mengatur cahaya lokal adalah mitigasi yang paling cepat terasa dampaknya.",
+    traits: ["Terang di jarak dekat", "Tepat di habitat tepi danau", "Bisa diatur pengelola"],
+    body: "Dengan kuota hingga 200 pendaki per hari di tepi danau, mengatur cahaya lokal adalah langkah tercepat.",
   },
 };
 
@@ -51,10 +51,11 @@ export function Satwa() {
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div>
-            <Kicker>Dampak ALAN pada ekosistem nokturnal</Kicker>
+            <Kicker>Dampak pada satwa malam</Kicker>
             <h2 className="t-h2">Bukan hanya bintang yang kehilangan malam.</h2>
             <p className="t-lead mt-5 text-star-2">
-              Cahaya buatan pada malam hari (ALAN) mengacaukan siklus terang–gelap yang menjadi jam biologis makhluk hidup. Meta-analisis Sanders dkk. (2021) menemukan respons kuat pada kadar hormon, waktu mulai aktivitas, dan sifat sejarah hidup, bahkan pada tingkat cahaya rendah.
+              Cahaya buatan pada malam hari (ALAN) mengacaukan jam biologis makhluk hidup. Bahkan pada tingkat rendah, cahaya ini mengubah
+              kadar hormon, waktu aktivitas, dan siklus hidup satwa.
             </p>
             <p className="t-body mt-4 text-star-2">
               Di sekitar Ranu Kumbolo hidup serangga malam, kelelawar, burung hantu, dan amfibi yang sensitif terhadap cahaya.
@@ -62,7 +63,7 @@ export function Satwa() {
           </div>
 
           <div className="panel-night rounded-[28px] p-5 md:p-7">
-            <p className="t-small mb-3 text-night-muted">Di Ranu Kumbolo, ALAN datang dari dua sumber</p>
+            <p className="t-small mb-3 text-night-muted">Dua sumber ALAN di Ranu Kumbolo</p>
             <Segmented
               label="Sumber cahaya"
               value={src}
@@ -75,7 +76,9 @@ export function Satwa() {
             />
             <div className="relative mt-5 aspect-[2/1] overflow-hidden rounded-2xl bg-night-2 ring-1 ring-white/[0.06]">
               <Crossfade src={satwaSrc(src)} alt={`${s.title}: ${s.from}`} className="absolute inset-0" duration={700} />
-              <span className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-[0.72rem] text-star-2 ring-1 ring-white/10 backdrop-blur">{s.from}</span>
+              <span className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-[0.72rem] text-star-2 ring-1 ring-white/10 backdrop-blur">
+                {s.from}
+              </span>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2">
               {s.traits.map((t) => (
@@ -83,7 +86,10 @@ export function Satwa() {
                   key={`${src}-${t}`}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={clsx("rounded-full px-3 py-1.5 text-[0.82rem] ring-1", src === "lokal" ? "bg-lamp/10 text-lamp ring-lamp/25" : "bg-white/5 text-star-2 ring-white/10")}
+                  className={clsx(
+                    "rounded-full px-3 py-1.5 text-[0.82rem] ring-1",
+                    src === "lokal" ? "bg-lamp/10 text-lamp ring-lamp/25" : "bg-white/5 text-star-2 ring-white/10",
+                  )}
                 >
                   {t}
                 </motion.li>
@@ -116,9 +122,6 @@ export function Satwa() {
             </motion.article>
           ))}
         </div>
-        <p className="mt-6 max-w-2xl text-[0.8rem] leading-relaxed text-night-muted">
-          Sesuai batasan studi, dampak pada satwa dikaji lewat pustaka tanpa pengukuran biologis langsung. Besarnya dampak di lokasi masih memerlukan survei ekologi lanjutan.
-        </p>
       </div>
     </section>
   );

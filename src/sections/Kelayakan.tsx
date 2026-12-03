@@ -37,12 +37,26 @@ function Gauge({ score, label, accent }: { score: number; label: string; accent:
     <div className="relative">
       <svg viewBox="0 0 220 130" className="w-full">
         {bands.map((b) => (
-          <path key={b.label} d={arc(-90 + ((b.from - 1) / 4) * 180 + 1.2, -90 + ((b.to - 1) / 4) * 180 - 1.2)} stroke={b.color} strokeWidth="14" fill="none" strokeLinecap="butt" opacity=".9" />
+          <path
+            key={b.label}
+            d={arc(-90 + ((b.from - 1) / 4) * 180 + 1.2, -90 + ((b.to - 1) / 4) * 180 - 1.2)}
+            stroke={b.color}
+            strokeWidth="14"
+            fill="none"
+            strokeLinecap="butt"
+            opacity=".9"
+          />
         ))}
         {[1, 2, 3, 4, 5].map((v) => {
           const r = ((-90 + ((v - 1) / 4) * 180 - 90) * Math.PI) / 180;
           return (
-            <text key={v} x={110 + 70 * Math.cos(r)} y={112 + 70 * Math.sin(r) + 3} textAnchor="middle" className="t-num fill-ink-muted text-[9px]">
+            <text
+              key={v}
+              x={110 + 70 * Math.cos(r)}
+              y={112 + 70 * Math.sin(r) + 3}
+              textAnchor="middle"
+              className="t-num fill-ink-muted text-[9px]"
+            >
               {v}
             </text>
           );
@@ -112,7 +126,10 @@ export function Kelayakan() {
   return (
     <section id="kelayakan" data-section="kelayakan" data-theme="paper" className="grain relative bg-paper text-ink">
       {/* Dawn band */}
-      <div aria-hidden className="relative h-[46svh] overflow-hidden bg-[linear-gradient(180deg,#0a1a22_0%,#163240_26%,#3d5a63_44%,#c9967a_66%,#e9c9a2_80%,#e8ece3_100%)]">
+      <div
+        aria-hidden
+        className="relative h-[46svh] overflow-hidden bg-[linear-gradient(180deg,#0a1a22_0%,#163240_26%,#3d5a63_44%,#c9967a_66%,#e9c9a2_80%,#e8ece3_100%)]"
+      >
         <div className="absolute inset-x-0 bottom-[-12%] flex justify-center">
           <motion.div
             initial={{ y: "45%", opacity: 0.6 }}
@@ -132,21 +149,19 @@ export function Kelayakan() {
           <Kicker tone="paper">Matriks kelayakan</Kicker>
           <h2 className="t-h2">Langitnya siap. Infrastrukturnya belum.</h2>
           <p className="t-lead mt-5 text-ink-2">
-            Dua belas kriteria teknis lingkungan dan operasional wisata diberi bobot dan skor 1–5. Nilai kelayakan adalah jumlah bobot × skor.
+            Dua belas kriteria lingkungan dan operasional wisata, masing-masing berbobot dan dinilai 1–5.
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
-          {(
-            [
-              { id: "rk" as const, name: "Ranu Kumbolo", score: rk, accent: "#1f6f9a" },
-              { id: "ruteng" as const, name: "TWA Ruteng", score: ru, accent: "#557a28" },
-            ]
-          ).map((s) => (
+          {[
+            { id: "rk" as const, name: "Ranu Kumbolo", score: rk, accent: "#1f6f9a" },
+            { id: "ruteng" as const, name: "TWA Ruteng", score: ru, accent: "#557a28" },
+          ].map((s) => (
             <div key={s.id} className="panel-paper rounded-[28px] p-5 md:p-7">
               <div className="flex items-baseline justify-between">
                 <h3 className="t-h3">{s.name}</h3>
-                <span className="t-small text-ink-muted">{s.id === "rk" ? "Kawasan utama" : "Pembanding"}</span>
+                <span className="t-small text-ink-muted">{s.id === "rk" ? "Lokasi utama" : "Pembanding"}</span>
               </div>
               <div className="mx-auto mt-2 max-w-[300px]">
                 <Gauge score={s.score} label={category(s.score)} accent={s.accent} />
@@ -158,7 +173,6 @@ export function Kelayakan() {
         {/* Scenarios */}
         <div className="panel-paper mt-4 rounded-[28px] p-5 md:mt-5 md:p-7">
           <h3 className="t-h3">Bagaimana jika…</h3>
-          <p className="t-small mt-1 text-ink-muted">Nyalakan perbaikan yang dibahas dalam laporan dan lihat skornya berubah.</p>
           <div className="mt-5 grid gap-2 md:grid-cols-3">
             {scenarios.map((s) => {
               const active = !!on[s.id];
@@ -174,8 +188,14 @@ export function Kelayakan() {
                     active ? "bg-ink text-paper-3 ring-ink" : "bg-paper/60 ring-ink/10 hover:bg-paper",
                   )}
                 >
-                  <span className={clsx("relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors", active ? "bg-sun" : "bg-ink/15")}>
-                    <motion.span layout transition={spring} className={clsx("absolute top-0.5 size-5 rounded-full bg-paper-3 shadow", active ? "right-0.5" : "left-0.5")} />
+                  <span
+                    className={clsx("relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors", active ? "bg-sun" : "bg-ink/15")}
+                  >
+                    <motion.span
+                      layout
+                      transition={spring}
+                      className={clsx("absolute top-0.5 size-5 rounded-full bg-paper-3 shadow", active ? "right-0.5" : "left-0.5")}
+                    />
                   </span>
                   <span>
                     <span className="block text-[0.95rem] leading-snug font-medium tracking-[-0.01em]">{s.label}</span>
@@ -195,7 +215,8 @@ export function Kelayakan() {
                 exit={{ opacity: 0, height: 0 }}
                 className="t-body overflow-hidden pt-4 text-ink-2"
               >
-                Dua perbaikan sederhana sudah cukup membawa Ranu Kumbolo ke kategori <span className="font-medium text-ink">layak</span>. Sebaliknya, polusi cahaya adalah kriteria berbobot terbesar dan terus memburuk, sehingga perlindungan langit menjadi syarat mutlak.
+                Dua langkah ini cukup membawa Ranu Kumbolo ke kategori <span className="font-medium text-ink">layak</span>. Namun polusi
+                cahaya punya bobot terbesar dan terus naik, sehingga langitnya tetap harus dijaga.
               </motion.p>
             )}
           </AnimatePresence>
@@ -204,7 +225,7 @@ export function Kelayakan() {
         {/* Table */}
         <div className="mt-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="t-h3">Rincian dua belas kriteria</h3>
+            <h3 className="t-h3">Rincian 12 kriteria</h3>
             <Segmented
               tone="paper"
               label="Tampilkan dasar skor"
@@ -218,11 +239,20 @@ export function Kelayakan() {
           </div>
           <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
             {criteria.map((c) => (
-              <li key={c.key} className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 py-4 md:grid-cols-[1.4fr_0.5fr_auto_auto] md:gap-x-8">
+              <li
+                key={c.key}
+                className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 py-4 md:grid-cols-[1.4fr_0.5fr_auto_auto] md:gap-x-8"
+              >
                 <div className="col-start-2 row-start-1 md:col-start-1">
                   <p className="text-[0.98rem] font-medium tracking-[-0.01em]">{c.name}</p>
                   <AnimatePresence mode="wait" initial={false}>
-                    <motion.p key={focus} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="t-small mt-0.5 text-ink-muted">
+                    <motion.p
+                      key={focus}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="t-small mt-0.5 text-ink-muted"
+                    >
                       {c.basis}
                     </motion.p>
                   </AnimatePresence>
@@ -253,14 +283,18 @@ export function Kelayakan() {
             ))}
           </ul>
           <div className="mt-3 flex gap-5 text-[0.78rem] text-ink-muted md:hidden">
-            <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-fern" /> Baris atas: Ranu Kumbolo</span>
-            <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-leaf-deep" /> Baris bawah: Ruteng</span>
+            <span className="flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-fern" /> Baris atas: Ranu Kumbolo
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-leaf-deep" /> Baris bawah: Ruteng
+            </span>
           </div>
         </div>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-16">
           <div>
-            <h3 className="t-h3">Cara membaca nilainya</h3>
+            <h3 className="t-h3">Kategori nilai</h3>
             <ul className="mt-4 grid grid-cols-2 gap-2">
               {[...categories].reverse().map((c, i, arr) => (
                 <li key={c.label} className="rounded-2xl bg-paper-3/70 p-3 ring-1 ring-ink/8">
@@ -275,12 +309,15 @@ export function Kelayakan() {
           <div>
             <Disclosure tone="paper" title="Catatan tentang skor">
               <p className="t-body text-[0.98rem] text-ink-2">
-                Skor kedua kawasan masih berupa usulan berbasis data sekunder. Skor polusi cahaya Ruteng kemungkinan terlalu rendah karena titik sampelnya dekat kota. Pelajaran bagi Ranu Kumbolo: titik pengamatan yang bisa dijangkau kendaraan sangat menentukan kelayakan, sehingga Ranupani penting sebagai basecamp.
+                Skor ini berbasis data sekunder. Nilai polusi cahaya Ruteng bisa lebih baik jika diukur lebih jauh dari kota. Bagi Ranu
+                Kumbolo, akses kendaraan sangat menentukan, sehingga Ranupani penting sebagai basecamp.
               </p>
             </Disclosure>
             <Disclosure tone="paper" title="Mengapa Ruteng lebih tinggi?">
               <p className="t-body text-[0.98rem] text-ink-2">
-                Pada kriteria lingkungan seperti musim, polusi cahaya, dan polusi udara, skor kedua kawasan hampir sama. Selisihnya datang dari akses jalan raya, penginapan, fasilitas, dan kedekatan dengan layanan kesehatan. Kelemahan Ruteng ada pada cuaca yang lebih sering hujan dan belum adanya sistem pemandu.
+                Pada kriteria lingkungan seperti musim, polusi cahaya, dan polusi udara, skor kedua kawasan hampir sama. Selisihnya datang
+                dari akses jalan raya, penginapan, fasilitas, dan kedekatan dengan layanan kesehatan. Kelemahan Ruteng ada pada cuaca yang
+                lebih sering hujan dan belum adanya sistem pemandu.
               </p>
             </Disclosure>
           </div>

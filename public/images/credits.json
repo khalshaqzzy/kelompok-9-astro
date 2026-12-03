@@ -110,5 +110,13 @@
     "source": "https://registry.opendata.aws/terrain-tiles/",
     "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
     "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  },
+  {
+    "file": "gen/deco/ranu-kumbolo-plate.webp (serta -sm dan -m)",
+    "title": "Plat malam Ranu Kumbolo",
+    "author": "Ilustrasi cat air dibuat dengan ImageGen di atas relief Mapzen Terrain Tiles (SRTM dan GMTED2010 courtesy of the U.S. Geological Survey). Garis pantai danau © kontributor OpenStreetMap.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Data relief domain publik; garis pantai danau di bawah Open Database License (https://www.openstreetmap.org/copyright)",
+    "modifications": "Relief dan kontur diproyeksikan ke plat lokal yang diputar (selatan ke kanan atas), lalu dilukis ulang sebagai cat air malam."
   }
 ]

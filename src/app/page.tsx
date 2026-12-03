@@ -23,10 +23,12 @@ export default function Home() {
       <main>
         <Hero />
         <Senja />
-        <Kawasan />
-        <Membaca />
-        <DataSatelit />
-        <Warga />
+        <div className="night-descent">
+          <Kawasan />
+          <Membaca />
+          <DataSatelit />
+          <Warga />
+        </div>
         <Proyeksi />
         <Satwa />
         <Potensi />

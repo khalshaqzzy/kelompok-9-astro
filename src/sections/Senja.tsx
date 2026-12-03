@@ -8,23 +8,19 @@ import { StarField } from "@/components/StarField";
 const steps = [
   {
     big: "80%",
-    text: "penduduk dunia kini hidup di bawah langit yang tercemar cahaya buatan.",
-    cite: "Falchi dkk., 2016",
+    text: "penduduk dunia hidup di bawah langit yang tercemar cahaya buatan.",
   },
   {
     big: "1 dari 3",
-    text: "orang di dunia tak lagi bisa melihat Bima Sakti dari tempat tinggalnya.",
-    cite: "Falchi dkk., 2016",
+    text: "orang tidak lagi bisa melihat Bima Sakti dari tempat tinggalnya.",
   },
   {
     big: "7–10%",
     text: "kenaikan kecerahan langit per tahun, menurut lebih dari 51.000 laporan warga pada 2011–2022.",
-    cite: "Kyba dkk., 2023",
   },
   {
     big: "Bosscha",
-    text: "pun ikut memudar. Langit Lembang menerang seiring tumbuhnya Bandung, tercatat 19,0–19,7 mag/arcsec² pada malam tanpa Bulan.",
-    cite: "Herdiwijaya dkk., 2020",
+    text: "pun ikut terdampak. Langit Lembang makin terang seiring tumbuhnya Bandung, tercatat 19,0–19,7 mag/arcsec² pada malam tanpa Bulan.",
   },
 ];
 
@@ -41,7 +37,6 @@ function Step({ i, p, step }: { i: number; p: MotionValue<number>; step: (typeof
     <motion.div style={{ opacity, y, filter: blur }} className="absolute inset-x-0 bottom-0">
       <p className="t-display t-num text-[clamp(4.5rem,22vw,10rem)] text-star">{step.big}</p>
       <p className="t-lead mt-3 max-w-[26rem] text-star/90">{step.text}</p>
-      <p className="t-small mt-3 text-star/50">{step.cite}</p>
     </motion.div>
   );
 }
@@ -80,7 +75,12 @@ export function Senja() {
       <div className={reduce ? "relative" : "sticky top-0 h-[100svh] overflow-hidden"}>
         <motion.div style={reduce ? undefined : { clipPath: clip }} className="absolute inset-0 bg-night">
           <motion.div style={reduce ? undefined : { scale: imgScale }} className="absolute inset-0">
-            <Img src="/images/hero-dusk.jpg" srcMobile="/images/hero-dusk-m.jpg" alt="Senja di Ranu Kumbolo" className="absolute inset-0 size-full object-cover" />
+            <Img
+              src="/images/hero-dusk.jpg"
+              srcMobile="/images/hero-dusk-m.jpg"
+              alt="Senja di Ranu Kumbolo"
+              className="absolute inset-0 size-full object-cover"
+            />
             <motion.div style={{ opacity: reduce ? 1 : night }} className="absolute inset-0">
               <Img
                 src="/images/night-milkyway.jpg"
@@ -90,7 +90,10 @@ export function Senja() {
               />
             </motion.div>
           </motion.div>
-          <motion.div style={{ opacity: reduce ? 0.6 : scrim }} className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10" />
+          <motion.div
+            style={{ opacity: reduce ? 0.6 : scrim }}
+            className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10"
+          />
           <motion.div style={{ opacity: reduce ? 1 : starsO }} className="absolute inset-0">
             {lit || reduce ? <StarField limitingMag={6.4} glow={0.12} milkyWay={0} count={900} seed={3} /> : null}
           </motion.div>
@@ -108,12 +111,14 @@ export function Senja() {
               <Img src="/images/art/fern-right.png" alt="" className="h-auto w-full -scale-x-100" />
             </div>
           </motion.div>
+          {/* Tepi bawah menyatu dengan latar Kawasan tanpa garis sambungan; diletakkan di atas lapisan bintang dan pakis. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-night to-transparent" />
         </motion.div>
 
         <div className="wrap relative flex h-full flex-col pt-24 pb-28 md:pb-20">
           <motion.div style={reduce ? undefined : { opacity: introO }} className="max-w-xl">
             <p className="t-small font-medium text-paper-3/90">Matahari terbenam di Ranu Kumbolo</p>
-            <h2 className="t-h2 mt-3 text-paper-3">Begitu gelap turun, langit punya cerita yang lebih besar.</h2>
+            <h2 className="t-h2 mt-3 text-paper-3">Setelah matahari terbenam, langit malam ikut berubah.</h2>
           </motion.div>
 
           <div className="relative mt-auto h-[60svh] max-w-2xl">
@@ -130,9 +135,9 @@ export function Senja() {
               steps.map((s, i) => <Step key={s.big} i={i} p={p} step={s} />)
             )}
             <motion.div style={reduce ? undefined : { opacity: outroO, y: outroY }} className="absolute inset-x-0 bottom-0">
-              <h2 className="t-h2 max-w-[18ch] text-star">Langit yang masih gelap kini jadi sumber daya yang langka.</h2>
+              <h2 className="t-h2 max-w-[18ch] text-star">Langit gelap kini makin langka.</h2>
               <p className="t-lead mt-4 max-w-[30rem] text-star/80">
-                Ia juga modal utama astrowisata: wisata yang mengajak orang menikmati dan memahami langit malam. Ranu Kumbolo salah satu yang masih memilikinya.
+                Langit seperti itu menjadi modal utama astrowisata, dan Ranu Kumbolo masih memilikinya.
               </p>
             </motion.div>
           </div>

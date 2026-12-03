@@ -51,11 +51,17 @@ export function Hero() {
       className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-paper"
     >
       {/* Wash */}
-      <div aria-hidden className="pointer-events-none absolute -top-[10%] left-1/2 -z-10 w-[160%] max-w-[1600px] -translate-x-1/2 opacity-80 md:w-[110%]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-[10%] left-1/2 -z-10 w-[160%] max-w-[1600px] -translate-x-1/2 opacity-80 md:w-[110%]"
+      >
         <Img src="/images/art/wash-teal.png" alt="" className="h-auto w-full" priority />
       </div>
 
-      <motion.div style={reduce ? undefined : { y: textY }} className="wrap relative z-10 pt-[max(88px,calc(env(safe-area-inset-top)+72px))] md:pt-36">
+      <motion.div
+        style={reduce ? undefined : { y: textY }}
+        className="wrap relative z-10 pt-[max(88px,calc(env(safe-area-inset-top)+72px))] md:pt-36"
+      >
         <motion.p
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -85,12 +91,12 @@ export function Hero() {
                 </span>
                 2.461 mdpl
               </Chip>
-              masih menyimpan langit
+              masih punya langit
               <Chip>
                 <span className="size-[0.5em] rounded-full bg-fern" />
                 Bortle 4
               </Chip>
-              yang gelap. Kami menilai apakah ia layak jadi destinasi astrowisata, dan cara menjaganya tetap gelap.
+              yang cukup gelap. Kami menguji apakah ia layak jadi destinasi astrowisata dan bagaimana menjaganya.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2 md:mt-7 md:gap-3">
               <button
@@ -98,7 +104,7 @@ export function Hero() {
                 className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-ink pr-5 pl-4 text-[0.95rem] font-medium tracking-[-0.01em] text-paper-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_10px_24px_-10px_rgba(28,42,34,0.6)] transition-transform duration-300 ease-[var(--ease-spring)] active:scale-[0.97]"
               >
                 <Mark className="size-5 text-sun transition-transform duration-500 group-hover:rotate-90" />
-                Mulai menjelajah
+                Mulai membaca
               </button>
               <button
                 onClick={() => scrollToId("kelayakan")}
@@ -111,7 +117,6 @@ export function Hero() {
             </div>
           </motion.div>
         </div>
-
       </motion.div>
 
       {/* Bouquet: the one orchestrated load moment */}

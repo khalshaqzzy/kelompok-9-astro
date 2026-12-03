@@ -11,7 +11,7 @@ import { site } from "@/data/site";
 import { limitations, methodSteps } from "@/data/study";
 
 const dataSources = [
-  { name: "Light Pollution Map", note: "SQM, kecerlangan, dan grafik tren (Stare, 2025)" },
+  { name: "Light Pollution Map", note: "SQM, kecerlangan, dan grafik tren" },
   { name: "Globe at Night", note: "Pengamatan warga dalam radius 25, 50, dan 150 km" },
   { name: "Balai Besar TNBTS", note: "Pengumuman resmi pendakian 2025–2026" },
   { name: "Pustaka ilmiah", note: "Skyglow, ALAN, dan astrowisata" },
@@ -20,7 +20,12 @@ const dataSources = [
 function Linkify({ url }: { url: string }) {
   const label = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
-    <a href={url} target="_blank" rel="noreferrer" className="break-all text-sky/90 underline decoration-sky/30 underline-offset-2 hover:decoration-sky">
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="break-all text-sky/90 underline decoration-sky/30 underline-offset-2 hover:decoration-sky"
+    >
       {label}
     </a>
   );
@@ -30,7 +35,10 @@ export function Footer() {
   return (
     <footer data-theme="night" className="night relative overflow-hidden bg-night text-star">
       <div aria-hidden className="h-40 bg-[linear-gradient(180deg,#e8ece3_0%,#a9bcb8_30%,#3d5a63_65%,#0a1a22_100%)] md:h-56" />
-      <div className="pointer-events-none absolute inset-x-0 top-40 h-[520px] opacity-80 [mask-image:linear-gradient(to_bottom,transparent,black_35%)] md:top-56" aria-hidden>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-40 h-[520px] opacity-80 [mask-image:linear-gradient(to_bottom,transparent,black_35%)] md:top-56"
+        aria-hidden
+      >
         <StarField limitingMag={6.4} glow={0.05} milkyWay={0.35} count={900} seed={41} transparent />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-night/30 to-night" />
       </div>
@@ -40,9 +48,6 @@ export function Footer() {
           <Mark className="size-9 text-star" />
           <p className="t-display mt-6 text-[clamp(2.4rem,8vw,5rem)]">{site.title}</p>
           <p className="t-lead mt-3 text-star-2">{site.subtitle}</p>
-          <p className="t-small mt-6 text-night-muted">
-            {site.group}, {site.course}, {site.campus}, {site.term}.
-          </p>
         </div>
 
         <div className="mt-14">
@@ -70,7 +75,9 @@ export function Footer() {
               <ol className="space-y-2.5">
                 {methodSteps.map((s, i) => (
                   <li key={s} className="flex gap-3 text-[0.95rem] leading-snug text-star-2">
-                    <span className="t-num grid size-6 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[0.75rem] text-star">{i + 1}</span>
+                    <span className="t-num grid size-6 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[0.75rem] text-star">
+                      {i + 1}
+                    </span>
                     <span className="pt-0.5">{s}</span>
                   </li>
                 ))}
@@ -118,7 +125,12 @@ export function Footer() {
                       {c.source?.startsWith("http") && (
                         <>
                           {", "}
-                          <a href={c.source} target="_blank" rel="noreferrer" className="text-sky/90 underline decoration-sky/30 underline-offset-2">
+                          <a
+                            href={c.source}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-sky/90 underline decoration-sky/30 underline-offset-2"
+                          >
                             sumber
                           </a>
                         </>
@@ -129,7 +141,9 @@ export function Footer() {
                 ))}
                 <li className="text-[0.85rem] leading-relaxed text-star-2">
                   <span className="font-medium text-star">Ilustrasi cat air</span>
-                  <span className="block">Dibuat dengan AI untuk {site.group}, mengikuti palet lukisan pakis dan bunga milik kelompok.</span>
+                  <span className="block">
+                    Dibuat dengan AI untuk {site.group}, mengikuti palet lukisan pakis dan bunga milik kelompok.
+                  </span>
                 </li>
               </ul>
             </Disclosure>
@@ -137,9 +151,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col-reverse gap-6 border-t border-white/[0.08] pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-[0.8rem] text-night-muted">
-            Disusun untuk pameran tugas besar. Angka bersumber dari laporan studi {site.group}.
-          </p>
+          <p className="text-[0.8rem] text-night-muted">{site.group}</p>
           <button
             onClick={() => scrollToId("awal")}
             className="self-start rounded-full bg-white/[0.06] px-4 py-2.5 text-[0.88rem] font-medium ring-1 ring-white/10 transition-colors hover:bg-white/10"

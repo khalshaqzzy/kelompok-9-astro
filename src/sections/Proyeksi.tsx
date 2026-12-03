@@ -54,9 +54,14 @@ export function Proyeksi() {
     <section id="proyeksi" data-section="proyeksi" data-theme="night" className="night relative overflow-hidden bg-night text-star">
       <div className="relative min-h-[100svh]">
         <div className="absolute inset-0">
-          <Crossfade src={src} alt={`Simulasi langit Ranu Kumbolo tahun ${year}`} className="absolute inset-0" duration={playing ? 480 : 750} />
+          <Crossfade
+            src={src}
+            alt={`Simulasi langit Ranu Kumbolo tahun ${year}`}
+            className="absolute inset-0"
+            duration={playing ? 480 : 750}
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-night/20 to-transparent max-md:bg-gradient-to-b max-md:from-night/60 max-md:via-night/10 max-md:to-night/70" />
-          <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night-deep to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night to-transparent" />
         </div>
 
@@ -65,14 +70,14 @@ export function Proyeksi() {
             <Kicker>Proyeksi Ranu Kumbolo</Kicker>
             <h2 className="t-h2">Satu dekade lagi, cahaya kota bisa mengalahkan langit alami.</h2>
             <p className="t-lead mt-5 text-star-2">
-              Jika pertambahan +4,92% per tahun terus berlanjut, cahaya buatan di zenit akan menyamai kecerlangan langit alami sekitar tahun {Math.round(cross)}. Geser tahunnya.
+              Jika laju +4,92% per tahun berlanjut, cahaya buatan di zenit akan menyamai langit alami sekitar tahun {Math.round(cross)}.
             </p>
           </div>
 
           <div className="panel-night mt-16 rounded-[28px] p-5 md:max-w-2xl md:p-7">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="t-small text-night-muted">{s.measured ? "Data Light Pollution Map" : "Proyeksi laju konstan"}</p>
+                <p className="t-small text-night-muted">{s.measured ? "Data satelit" : "Proyeksi"}</p>
                 <p className="t-display t-num text-[4.5rem] leading-none md:text-[5.5rem]">{year}</p>
               </div>
               <button
@@ -117,7 +122,11 @@ export function Proyeksi() {
               />
               <div className="pointer-events-none absolute inset-x-[14px] top-[30px] h-5">
                 {marks.map((m) => (
-                  <span key={m.year} className="absolute -translate-x-1/2 text-center" style={{ left: `${((m.year - MIN) / (MAX - MIN)) * 100}%` }}>
+                  <span
+                    key={m.year}
+                    className="absolute -translate-x-1/2 text-center"
+                    style={{ left: `${((m.year - MIN) / (MAX - MIN)) * 100}%` }}
+                  >
                     <span className="t-num block text-[0.68rem] text-night-muted">{m.year}</span>
                   </span>
                 ))}
@@ -130,7 +139,12 @@ export function Proyeksi() {
                 <dt className="t-small text-night-muted">SQM</dt>
                 <dd className="t-num mt-1 text-[1.35rem] font-medium tracking-[-0.02em]">{fmt(s.sqm, 2)}</dd>
               </div>
-              <div className={clsx("rounded-2xl p-3 ring-1 transition-colors", over ? "bg-lamp/15 ring-lamp/30" : "bg-white/[0.04] ring-white/[0.06]")}>
+              <div
+                className={clsx(
+                  "rounded-2xl p-3 ring-1 transition-colors",
+                  over ? "bg-lamp/15 ring-lamp/30" : "bg-white/[0.04] ring-white/[0.06]",
+                )}
+              >
                 <dt className="t-small text-night-muted">Rasio R</dt>
                 <dd className={clsx("t-num mt-1 text-[1.35rem] font-medium tracking-[-0.02em]", over && "text-lamp")}>{fmt(s.ratio, 2)}</dd>
               </div>
@@ -151,15 +165,16 @@ export function Proyeksi() {
                   className={clsx("t-small absolute inset-0", over ? "text-lamp" : "text-star-2")}
                 >
                   {over
-                    ? "Cahaya buatan sudah lebih terang daripada langit alami di atas Ranu Kumbolo."
-                    : `Langit alami masih lebih terang daripada cahaya buatan, tetapi selisihnya ${s.ratio > 0.6 ? "terus menyempit" : "mulai menyempit"}.`}
+                    ? "Cahaya buatan sudah melampaui langit alami."
+                    : `Langit alami masih lebih terang, tapi selisihnya ${s.ratio > 0.6 ? "terus menyempit" : "mulai menyempit"}.`}
                 </motion.p>
               </AnimatePresence>
             </div>
 
             <Disclosure title="Asumsi perhitungan">
               <p className="t-body text-[0.95rem] text-star-2">
-                Laju konstan +4,92% per tahun, B<sub>alami</sub> = 0,171 mcd/m², dan m = −2,5 log₁₀(B<sub>total</sub> / 108.000 cd/m²). Hasilnya SQM ≈ 21,24 pada 2035 (R ≈ 1,02) dan ≈ 20,94 pada 2045 (R ≈ 1,65). Langit di layar adalah simulasi ilustratif. Tren ini sejalan dengan data global: permukaan Bumi yang diterangi bertambah sekitar 2,2% per tahun (Kyba dkk., 2017).
+                Dengan laju konstan +4,92% per tahun dan latar alami 0,171 mcd/m², didapat SQM ≈ 21,24 pada 2035 (R ≈ 1,02) dan ≈ 20,94 pada
+                2045 (R ≈ 1,65). Secara global, luas permukaan Bumi yang diterangi juga naik sekitar 2,2% per tahun.
               </p>
             </Disclosure>
           </div>

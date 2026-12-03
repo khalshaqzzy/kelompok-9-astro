@@ -12,13 +12,13 @@ const findings = [
     figure: "21,47",
     unit: "mag/arcsec²",
     title: "Langitnya masih baik, tapi mulai terang",
-    body: "Bortle 4 di zenit. Cahaya buatan sudah menambah sekitar 63% kecerlangan di atas langit alami dan tumbuh 4,92% per tahun, terutama dari Malang–Batu, Pasuruan–Probolinggo, dan Lumajang.",
+    body: "Bortle 4 di zenit. Cahaya buatan sudah menambah sekitar 63% kecerlangan di atas langit alami dan naik 4,92% per tahun, terutama dari Malang–Batu, Pasuruan–Probolinggo, dan Lumajang.",
     tone: "fern",
   },
   {
     figure: "±2035",
     unit: "titik balik",
-    title: "Satu dekade sebelum cahaya buatan menang",
+    title: "Cahaya buatan bisa melampaui langit alami",
     body: "Jika tren berlanjut, cahaya buatan akan melampaui kecerlangan alami. Skyglow regional dan lampu kemah berpotensi mengganggu satwa nokturnal, termasuk macan tutul jawa.",
     tone: "lamp",
   },
@@ -26,7 +26,7 @@ const findings = [
     figure: "Bima Sakti",
     unit: "di atas danau",
     title: "Daya tariknya kuat, pasarnya dekat",
-    body: "Bima Sakti, pantulan danau, dan etnoastronomi Tengger, ditambah pasar Bromo yang besar. Yang membatasi adalah kuota, pemandu, dan fasilitas.",
+    body: "Bima Sakti, pantulan danau, dan budaya Tengger jadi daya tarik utama, dekat dengan pasar Bromo. Batasannya ada pada kuota, pemandu, dan fasilitas.",
     tone: "leaf",
   },
   {
@@ -67,7 +67,9 @@ function Rekomendasi() {
               >
                 {active && <motion.span layoutId="rec-pill" transition={spring} className="absolute inset-0 rounded-[20px] bg-ink" />}
                 <span className="relative block text-[0.98rem] font-medium tracking-[-0.015em]">{x.who}</span>
-                <span className={clsx("relative hidden text-[0.82rem] md:block", active ? "text-paper-3/65" : "text-ink-muted")}>{x.full}</span>
+                <span className={clsx("relative hidden text-[0.82rem] md:block", active ? "text-paper-3/65" : "text-ink-muted")}>
+                  {x.full}
+                </span>
               </button>
             );
           })}
@@ -75,7 +77,13 @@ function Rekomendasi() {
       </div>
       <div className="min-h-[300px] p-5 md:p-8">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }}>
+          <motion.div
+            key={id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22 }}
+          >
             <p className="t-small text-ink-muted md:hidden">{r.full}</p>
             <ul className="mt-2 space-y-3 md:mt-0">
               {r.items.map((it, i) => (
@@ -106,7 +114,7 @@ export function Saran() {
       <div className="wrap">
         <div className="max-w-2xl">
           <Kicker tone="paper">Kesimpulan</Kicker>
-          <h2 className="t-h2">Empat hal yang kami temukan.</h2>
+          <h2 className="t-h2">Empat temuan utama.</h2>
         </div>
         <div className="mt-10 grid gap-3 md:grid-cols-2 md:gap-4">
           {findings.map((f, i) => (
@@ -130,7 +138,7 @@ export function Saran() {
           <div>
             <Kicker tone="paper">Saran</Kicker>
             <h2 className="t-h2">Siapa melakukan apa.</h2>
-            <p className="t-lead mt-5 text-ink-2">Menjaga langit Ranu Kumbolo bukan pekerjaan satu pihak. Pilih salah satu untuk melihat perannya.</p>
+            <p className="t-lead mt-5 text-ink-2">Menjaga langit Ranu Kumbolo butuh kerja sama beberapa pihak.</p>
           </div>
           <Rekomendasi />
         </div>
@@ -149,7 +157,7 @@ export function Saran() {
             <Img src="/images/art/flower-coral.png" alt="" className="size-full object-contain" />
           </motion.div>
           <p className="t-display text-[clamp(2.2rem,7.5vw,4.6rem)] text-balance">
-            Langit gelap tidak bisa dibangun ulang. <span className="text-fern">Ia hanya bisa dijaga.</span>
+            Langit gelap mudah hilang <span className="text-fern">dan sulit dikembalikan.</span>
           </p>
         </div>
       </div>
