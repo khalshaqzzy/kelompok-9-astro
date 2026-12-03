@@ -10,7 +10,7 @@ _Last updated: 2026-12-03_
 
 - v1 is complete: all 13 sections plus the footer. The illustrated states were then replaced with generated WebP images (see PRD §8, "Generated visuals"). `pnpm lint`, `tsc` and `pnpm build` are all clean.
 - Visual QA was done with headless Playwright screenshots on mobile (390, 430) and desktop (1024×768, 1280×720, 1440×900, 1920×1080). Interaction checks passed: scenario switches, lamp toggles, Bortle radios, year slider, mobile TOC sheet.
-- **Nothing is committed yet.** The repo is on `main` with no commits, remote `khalshaqzzy/kelompok-9-astro`. Commit only when the user asks. If the user is on `main` when they ask, branch first.
+- **Git:** the remote is `khalshaqzzy/kelompok-9-astro`. PR #1 (generated visuals and crossfades) is merged into `main`. The night-section redesign (Kawasan → Warga) is on branch `feat/night-polish`. Commit, push or open PRs only when the user asks.
 - Pending items are owned by the user: real member names and NIMs in `src/data/site.ts`, the group's confirmation of matrix scores, the Vercel deploy, and the QR code.
 
 ## Decisions confirmed by the user
@@ -36,6 +36,11 @@ _Last updated: 2026-12-03_
 - **Reduced motion:** every scroll-driven piece checks `useReducedMotion()` and has a static fallback.
 - **Scrolling:** Lenis is exposed as `window.__lenis`. Scroll programmatically with `scrollToId(id)`. Horizontal scrollers need `data-lenis-prevent-wheel`; inner vertical scrollers, such as the reference list, need `data-lenis-prevent`.
 
+## Decisions (2026-12-04)
+
+- **Night-section redesign:** the scope was Kawasan, Membaca, Data satelit and Warga. Decoration mixes watercolour on dark with star-atlas etching, as the user chose.
+- **Darker night:** the user asked whether these sections should be darker. We agreed on a gradual darkening (`.night-descent`), from #0a1a22 to #050d12, never pure black.
+
 ## Gotchas (learned the hard way)
 
 1. **Motion 12 scroll-transform bug.**
@@ -60,6 +65,10 @@ _Last updated: 2026-12-03_
    - A cached image can fire load before opacity 0 is painted, which skips the CSS transition, so the swap happens instantly with no fade. `onLoad` therefore waits two `requestAnimationFrame`s before setting `loaded`. Do not remove this. `scratchpad/pw/play.js` checks that playback samples catch layers mid-blend.
    - When `src` changes, it keeps every loaded layer and drops only stale pending ones. A lower layer is removed only after the layer above it has finished fading in. Trimming by count once dropped the opaque base during fast slider drags, so the sky dimmed. Pair it with `usePreload()` for neighbouring states. Tests: `scratchpad/pw/play.js` (play) and `drag.js` (one year every 90 ms). Both must report `blank: 0`.
 9. **Proyeksi frames:** the user wants every year change to crossfade, including during play. Keep all 34 frames and do not reduce them to keyframes.
+10. **Sky-diagram orientation.** All-sky and dome diagrams are seen from below, so east (T) is on the left and west (B) on the right. Any compass ornament must follow this. `atlas-ring` was fixed after generation.
+11. **SVG rotation:** Motion's `originX/originY` on an SVG `<g>` resolves against the element's own box, which made the radar sweep orbit outside the circle. Use the CSS `.radar-sweep` (`transform-box: view-box` plus `transform-origin` at the centre).
+12. **Senja → Kawasan seam:** the StarField layer adds a faint haze, so the bottom fade in Senja has to be the last child of the clip container, above the stars and ferns.
+13. **`elementsFromPoint`** skips `pointer-events: none` elements, so decoration and fades never appear in its list. Debug them by overriding their background instead.
 
 ## Tooling notes (local environment)
 

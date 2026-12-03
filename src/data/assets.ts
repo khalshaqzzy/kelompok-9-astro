@@ -17,3 +17,19 @@ export function lampSrc({ shield, warm, dim, timer }: { shield: boolean; warm: b
   if (timer) return `/images/gen/lampu/lamp-off-s${s}.webp`;
   return `/images/gen/lampu/lamp-s${s}-w${warm ? 1 : 0}-d${dim ? 1 : 0}.webp`;
 }
+
+/** Dekorasi hasil imagen untuk bagian malam (cat air di atas gelap + ukiran atlas bintang). */
+const d = (name: string) => `/images/gen/deco/${name}.webp`;
+export const deco = {
+  band: d("wash-night-band"),
+  warm: d("wash-night-warm"),
+  blot: d("wash-night-blot"),
+  fernL: d("fern-night-left"),
+  fernR: d("fern-night-right"),
+  flower: d("flower-night"),
+  crux: d("atlas-crux"),
+  scorpius: d("atlas-scorpius"),
+  ring: d("atlas-ring"),
+  grid: d("atlas-grid"),
+  compass: d("atlas-compass"),
+};

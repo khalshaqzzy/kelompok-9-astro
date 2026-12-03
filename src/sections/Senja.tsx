@@ -108,6 +108,8 @@ export function Senja() {
               <Img src="/images/art/fern-right.png" alt="" className="h-auto w-full -scale-x-100" />
             </div>
           </motion.div>
+          {/* Tepi bawah menyatu dengan latar Kawasan tanpa garis sambungan; diletakkan di atas lapisan bintang dan pakis. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-night to-transparent" />
         </motion.div>
 
         <div className="wrap relative flex h-full flex-col pt-24 pb-28 md:pb-20">

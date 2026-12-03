@@ -56,7 +56,7 @@ export function Proyeksi() {
         <div className="absolute inset-0">
           <Crossfade src={src} alt={`Simulasi langit Ranu Kumbolo tahun ${year}`} className="absolute inset-0" duration={playing ? 480 : 750} />
           <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-night/20 to-transparent max-md:bg-gradient-to-b max-md:from-night/60 max-md:via-night/10 max-md:to-night/70" />
-          <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night-deep to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night to-transparent" />
         </div>
 

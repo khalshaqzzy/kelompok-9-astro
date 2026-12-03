@@ -110,5 +110,13 @@
     "source": "https://registry.opendata.aws/terrain-tiles/",
     "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
     "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  },
+  {
+    "file": "data/geo.ts",
+    "title": "Garis pantai Jawa Timur sampai Flores (peta lintang Kawasan)",
+    "author": "Natural Earth",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "license": "Domain publik (Natural Earth)",
+    "modifications": "Dipotong ke 109,5–123,5° BT dan 5,4–11,4° LS, disederhanakan (Douglas–Peucker), diproyeksikan ekuirektangular menjadi path SVG."
   }
 ]
