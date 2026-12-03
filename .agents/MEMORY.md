@@ -17,7 +17,16 @@ _Last updated: 2026-12-04_
 - **Delegation used so far:**
   - Codex `gpt-6.2-sol`: ImageGen assets.
   - Devin `gemini-4-neon-high`, thought_level medium, mode `ask`: copy review.
-- Pending items are owned by the user: real member names and NIMs in `src/data/site.ts`, the group's confirmation of matrix scores, the Vercel deploy, and the QR code.
+- **Members:** the 10 members and their NIMs are in `src/data/site.ts`, in class-list order. The footer grid is 5 columns on desktop and 2 on mobile.
+- **Deployment:** the project is ready for Vercel (see README).
+  - `vercel.json` sets the framework and cache headers.
+  - `metadataBase` comes from `NEXT_PUBLIC_SITE_URL` or `VERCEL_PROJECT_PRODUCTION_URL`.
+  - `src/app/icon.svg` and `src/app/opengraph-image.jpg` (a composed 1200×630 card) are in place.
+  - pnpm is not pinned: Vercel picks the version from the lockfile (v9), and the local pnpm is 11.
+- **Still owned by the user:**
+  - the group's confirmation of matrix scores
+  - running the Vercel deploy
+  - the QR code for the exhibition, made from the final production URL
 
 ## Decisions confirmed by the user
 

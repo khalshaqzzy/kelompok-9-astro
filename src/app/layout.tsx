@@ -17,7 +17,13 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
+/** URL produksi untuk tautan Open Graph. Vercel mengisi VERCEL_PROJECT_PRODUCTION_URL saat build. */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Malam Langit Semeru, Studi Kelayakan Astrowisata Ranu Kumbolo",
   description:
     "Studi kelayakan astrowisata Ranu Kumbolo: kualitas langit malam, laju polusi cahaya, dan cara menjaganya.",
