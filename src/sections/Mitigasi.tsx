@@ -3,59 +3,55 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { Crossfade, usePreload } from "@/components/Crossfade";
 import { Kicker, spring } from "@/components/ui";
+import { lampSrc, zonasiSrc } from "@/data/assets";
 import { supportSteps, zones } from "@/data/study";
 
 /* ---------- Zonation rings ---------- */
 function Zonasi() {
   const [z, setZ] = useState("inti");
   const zone = zones.find((x) => x.id === z)!;
+  // Area ketuk tak terlihat di atas ilustrasi, kira-kira mengikuti cincin zona.
   const rings = [
-    { id: "luar", r: 150, fill: "#dde3d5", stroke: "rgba(28,42,34,0.12)" },
-    { id: "penyangga", r: 104, fill: "#c9dcae", stroke: "rgba(85,122,40,0.35)" },
-    { id: "inti", r: 58, fill: "#1f6f9a", stroke: "rgba(22,79,111,0.6)" },
+    { id: "luar", r: 156 },
+    { id: "penyangga", r: 122 },
+    { id: "inti", r: 80 },
   ];
+  usePreload(zones.map((x) => zonasiSrc(x.id)));
   return (
-    <div className="panel-paper grid gap-6 rounded-[32px] p-5 md:grid-cols-[1fr_1fr] md:items-center md:p-8">
-      <div className="relative mx-auto w-full max-w-[340px]">
-        <svg viewBox="0 0 320 320" className="w-full" role="group" aria-label="Zonasi perlindungan langit">
-          {rings.map((r) => {
-            const active = r.id === z;
-            return (
-              <motion.circle
-                key={r.id}
-                cx="160"
-                cy="160"
-                r={r.r}
-                fill={r.fill}
-                stroke={active ? "#1c2a22" : r.stroke}
-                strokeWidth={active ? 2 : 1}
-                animate={{ scale: active ? 1.025 : 1 }}
-                transition={spring}
-                style={{ originX: "160px", originY: "160px", cursor: "pointer" }}
-                onClick={() => setZ(r.id)}
-                role="button"
-                tabIndex={0}
-                aria-label={zones.find((x) => x.id === r.id)!.name}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setZ(r.id)}
-              />
-            );
-          })}
-          {/* lake */}
-          <ellipse cx="160" cy="164" rx="30" ry="18" fill="#164f6f" pointerEvents="none" />
-          {[138, 150, 172, 184].map((x, i) => (
-            <path key={x} d={`M${x - 4} ${142 + (i % 2) * 2} l4 -7 l4 7z`} fill="#f3f5ef" opacity=".9" pointerEvents="none" />
+    <div className="panel-paper grid gap-6 rounded-[32px] p-4 md:grid-cols-[1.05fr_1fr] md:items-center md:p-8">
+      <div className="relative mx-auto aspect-square w-full max-w-[460px]">
+        <Crossfade src={zonasiSrc(z)} alt={`Peta zonasi, ${zone.name} disorot`} className="absolute inset-0 rounded-[24px]" duration={600} small />
+        <svg viewBox="0 0 320 320" className="absolute inset-0 size-full" role="group" aria-label="Ketuk zona pada peta">
+          {rings.map((r) => (
+            <circle
+              key={r.id}
+              cx="160"
+              cy="160"
+              r={r.r}
+              fill="transparent"
+              className="cursor-pointer outline-none focus-visible:stroke-ink focus-visible:stroke-2"
+              onClick={() => setZ(r.id)}
+              role="button"
+              tabIndex={0}
+              aria-label={zones.find((x) => x.id === r.id)!.name}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setZ(r.id)}
+            />
           ))}
-          <text x="160" y="22" textAnchor="middle" className="pointer-events-none fill-ink-muted text-[10px]">
-            Kota dan kabupaten
-          </text>
-          <text x="160" y="72" textAnchor="middle" className="pointer-events-none fill-leaf-deep text-[10px]">
-            Jalur dan Ranupani
-          </text>
-          <text x="160" y="200" textAnchor="middle" className="pointer-events-none fill-paper-3 text-[10px]">
-            Danau dan kemah
-          </text>
         </svg>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={z}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={spring}
+            className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-paper-3/90 px-3 py-1.5 text-[0.8rem] font-medium text-ink shadow-sm ring-1 ring-ink/10 backdrop-blur"
+          >
+            {zone.where}
+          </motion.span>
+        </AnimatePresence>
       </div>
       <div>
         <div className="flex gap-1.5" role="tablist" aria-label="Pilih zona">
@@ -110,67 +106,26 @@ function Lampu() {
   const warm = !!t.hangat;
   const dim = !!t.redup;
   const off = !!t.timer;
-  const intensity = off ? 0.08 : dim ? 0.55 : 1;
   const up = off ? 0 : shield ? 0 : dim ? 0.55 : 1;
   const skyPct = Math.round(up * (warm ? 0.7 : 1) * 100);
-  const color = warm ? "255,176,92" : "214,232,255";
+  const src = lampSrc({ shield, warm, dim, timer: off });
+  usePreload([
+    lampSrc({ shield: !shield, warm, dim, timer: off }),
+    lampSrc({ shield, warm: !warm, dim, timer: off }),
+    lampSrc({ shield, warm, dim: !dim, timer: off }),
+    lampSrc({ shield, warm, dim, timer: !off }),
+  ]);
 
   return (
     <div className="panel-paper overflow-hidden rounded-[32px] md:grid md:grid-cols-[1.05fr_1fr]">
-      <div className="relative h-[340px] overflow-hidden bg-[linear-gradient(180deg,#0a1a22,#163240)] md:h-auto md:min-h-[420px]">
-        {/* stars dimmed by uplight */}
-        <div className="absolute inset-0">
-          {Array.from({ length: 46 }, (_, i) => (
-            <motion.span
-              key={i}
-              className="absolute size-[2px] rounded-full bg-star"
-              style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 55}%` }}
-              animate={{ opacity: 1 - skyPct / 110 + (i % 3) * 0.05 }}
-              transition={{ duration: 0.6 }}
-            />
-          ))}
-        </div>
-        <motion.div
-          className="absolute inset-0"
-          animate={{ opacity: skyPct / 100 }}
-          transition={{ duration: 0.6 }}
-          style={{ background: `radial-gradient(ellipse 80% 60% at 50% 30%, rgba(${color},0.35), transparent 70%)` }}
-        />
-        <svg viewBox="0 0 300 340" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMax meet" aria-hidden>
-          <defs>
-            <linearGradient id="cone" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor={`rgb(${color})`} stopOpacity={0.85 * intensity} />
-              <stop offset="1" stopColor={`rgb(${color})`} stopOpacity="0" />
-            </linearGradient>
-            <radialGradient id="pool">
-              <stop offset="0" stopColor={`rgb(${color})`} stopOpacity={0.6 * intensity} />
-              <stop offset="1" stopColor={`rgb(${color})`} stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="up">
-              <stop offset="0" stopColor={`rgb(${color})`} stopOpacity={0.55 * up} />
-              <stop offset="1" stopColor={`rgb(${color})`} stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <motion.ellipse cx="150" cy="128" rx="120" ry="110" fill="url(#up)" animate={{ opacity: up }} transition={{ duration: 0.5 }} />
-          <motion.path
-            d={shield ? "M138 132 L102 320 L198 320 L162 132Z" : "M138 132 L40 320 L260 320 L162 132Z"}
-            fill="url(#cone)"
-            animate={{ opacity: intensity }}
-            transition={{ duration: 0.5 }}
-          />
-          <ellipse cx="150" cy="322" rx={shield ? 70 : 130} ry="12" fill="url(#pool)" />
-          <rect x="146" y="132" width="8" height="200" rx="2" fill="#24343c" />
-          <rect x="0" y="328" width="300" height="12" fill="#0b1c22" />
-          <motion.path
-            animate={{ d: shield ? "M124 132 Q150 108 176 132 L170 136 L130 136Z" : "M138 128 Q150 120 162 128 L160 132 L140 132Z" }}
-            transition={spring}
-            fill="#2e4048"
-          />
-          <motion.circle cx="150" cy="134" r="6" fill={`rgb(${color})`} animate={{ opacity: off ? 0.25 : 1 }} />
-        </svg>
-        <div className="absolute top-4 left-4 rounded-2xl bg-night/70 px-3 py-2 ring-1 ring-white/10 backdrop-blur">
+      <div className="relative aspect-square overflow-hidden bg-night md:aspect-auto md:min-h-[460px]">
+        <Crossfade src={src} alt="Simulasi lampu jalan di Desa Ranupani" className="absolute inset-0" duration={550} />
+        <div className="absolute top-4 left-4 w-40 rounded-2xl bg-night/70 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-md">
           <p className="text-[0.7rem] text-night-muted">Cahaya ke langit</p>
-          <p className="t-num text-[1.4rem] leading-none font-medium text-star">{skyPct}%</p>
+          <p className={clsx("t-num text-[1.5rem] leading-none font-medium transition-colors", skyPct > 40 ? "text-lamp" : "text-star")}>{skyPct}%</p>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+            <motion.div className="h-full rounded-full bg-lamp" animate={{ width: `${skyPct}%` }} transition={spring} />
+          </div>
         </div>
       </div>
       <div className="p-5 md:p-8">

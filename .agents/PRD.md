@@ -170,6 +170,17 @@ These are a baseline only. The target is more polished than all three.
 - `bouquet-tall.png`, plus `bouquet-m.png` (its cropped mobile version)
 - `fern-left.png`, `fern-right.png`, `flower-coral.png`, `flower-ochre.png`, `wash-teal.png`
 
+**Generated visuals** (`public/images/gen/`, WebP, every file has an `-sm` twin for ≤ 767px)
+- These replace the old CSS/SVG illustrations. Each interactive state is its own image and swaps with the `Crossfade` component.
+- Paths are built in `src/data/assets.ts`. Change filenames only there.
+- Prompts, calibration notes, the projection mask and per-year glow table live in `.agents/gen-notes/<folder>/`, kept out of `public/` so they are not deployed.
+- `bortle/bortle-1…9`: the Membaca dome, one image per Bortle class.
+- `peta/allsky-rk`, `peta/allsky-ruteng`: the all-sky skyglow diagrams. `peta/radar-bromo`, `peta/radar-ruteng`: terrain bases for the Globe at Night radar (Mapzen/SRTM, public domain). The SVG rings and points stay on top.
+- `proyeksi/<year>`: one sky per year, 2012–2045 (34 frames, 2400×1500). All 34 are generated edits of one fully generated 2012 master with locked stars and foreground, so no photo credit is needed. The glow level per year is derived from R. The anchors 2012, 2023, 2034 and 2045 were generated first and the rest calibrated to match them. Every year change crossfades, including during play.
+- `zonasi/zonasi-inti|penyangga|luar`: the zoning map with one zone highlighted.
+- `satwa/satwa-regional|lokal`: the ALAN scene in its two states.
+- `lampu/`: 10 lamp states. `lamp-s{shield}-w{warm}-d{dim}` gives 8, plus `lamp-off-s{shield}` for the timer.
+
 ## 9. Acceptance criteria
 
 - [x] Every section in §4 is implemented and composed in `page.tsx`.

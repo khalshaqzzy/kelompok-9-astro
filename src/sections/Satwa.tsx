@@ -3,7 +3,9 @@
 import clsx from "clsx";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { Crossfade, usePreload } from "@/components/Crossfade";
 import { Img } from "@/components/Img";
+import { satwaSrc } from "@/data/assets";
 import { Kicker, Segmented } from "@/components/ui";
 
 const fauna = [
@@ -43,6 +45,7 @@ const sources = {
 export function Satwa() {
   const [src, setSrc] = useState<"regional" | "lokal">("lokal");
   const s = sources[src];
+  usePreload([satwaSrc("regional"), satwaSrc("lokal")]);
   return (
     <section id="satwa" data-section="satwa" data-theme="night" className="night relative bg-night pb-24 text-star md:pb-36">
       <div className="wrap">
@@ -70,37 +73,9 @@ export function Satwa() {
               ]}
               className="w-full"
             />
-            <div className="relative mt-5 h-40 overflow-hidden rounded-2xl bg-night-2 ring-1 ring-white/[0.06]">
-              {/* lake basin scene */}
-              <svg viewBox="0 0 400 160" className="absolute inset-0 size-full" aria-hidden>
-                <defs>
-                  <radialGradient id="tent" cx="0.5" cy="0.5" r="0.5">
-                    <stop offset="0" stopColor="#ffe2b0" stopOpacity=".9" />
-                    <stop offset="1" stopColor="#ffb060" stopOpacity="0" />
-                  </radialGradient>
-                  <linearGradient id="dome" x1="0" x2="0" y1="1" y2="0">
-                    <stop offset="0" stopColor="#f0a456" stopOpacity=".55" />
-                    <stop offset=".6" stopColor="#f0a456" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <motion.rect x="0" y="0" width="400" height="160" fill="url(#dome)" animate={{ opacity: src === "regional" ? 1 : 0.15 }} transition={{ duration: 0.6 }} />
-                <path d="M0 95 C 60 60, 110 58, 150 85 S 250 110, 290 80 S 370 60, 400 80 V160 H0Z" fill="#0b1c22" />
-                <ellipse cx="205" cy="128" rx="120" ry="16" fill="#123543" />
-                {[150, 172, 230, 262, 285].map((x, i) => (
-                  <g key={x}>
-                    <motion.circle
-                      cx={x}
-                      cy={118 - (i % 2) * 4}
-                      r="22"
-                      fill="url(#tent)"
-                      animate={{ opacity: src === "lokal" ? [0.7, 1, 0.8] : 0.08, scale: src === "lokal" ? 1 : 0.5 }}
-                      transition={{ duration: 2.4, repeat: src === "lokal" ? Infinity : 0, repeatType: "mirror", delay: i * 0.3 }}
-                    />
-                    <path d={`M${x - 6} ${122 - (i % 2) * 4} L${x} ${112 - (i % 2) * 4} L${x + 6} ${122 - (i % 2) * 4}Z`} fill="#2a2018" />
-                  </g>
-                ))}
-              </svg>
-              <span className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-[0.72rem] text-star-2 backdrop-blur">{s.from}</span>
+            <div className="relative mt-5 aspect-[2/1] overflow-hidden rounded-2xl bg-night-2 ring-1 ring-white/[0.06]">
+              <Crossfade src={satwaSrc(src)} alt={`${s.title}: ${s.from}`} className="absolute inset-0" duration={700} />
+              <span className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-[0.72rem] text-star-2 ring-1 ring-white/10 backdrop-blur">{s.from}</span>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2">
               {s.traits.map((t) => (

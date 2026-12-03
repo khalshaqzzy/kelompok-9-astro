@@ -1,0 +1,34 @@
+[
+  {
+    "file": "radar-bromo.webp",
+    "title": "Relief peta malam Gunung Bromo",
+    "author": "Mapzen Terrain Tiles, with SRTM and GMTED2010 courtesy of the U.S. Geological Survey, and ETOPO1 from National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  },
+  {
+    "file": "radar-bromo-sm.webp",
+    "title": "Relief peta malam Gunung Bromo",
+    "author": "Mapzen Terrain Tiles, with SRTM and GMTED2010 courtesy of the U.S. Geological Survey, and ETOPO1 from National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  },
+  {
+    "file": "radar-ruteng.webp",
+    "title": "Relief peta malam Flores",
+    "author": "Mapzen Terrain Tiles, with SRTM and GMTED2010 courtesy of the U.S. Geological Survey, and ETOPO1 from National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  },
+  {
+    "file": "radar-ruteng-sm.webp",
+    "title": "Relief peta malam Flores",
+    "author": "Mapzen Terrain Tiles, with SRTM and GMTED2010 courtesy of the U.S. Geological Survey, and ETOPO1 from National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce.",
+    "source": "https://registry.opendata.aws/terrain-tiles/",
+    "license": "Public-domain SRTM, GMTED2010 and ETOPO1 source data. Attribution terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "modifications": "Reprojected elevation and bathymetry into local WGS84 azimuthal equidistant squares. Rendered custom hillshading in dark teal, blended generated texture, and composited synthetic amber points and bloom."
+  }
+]
