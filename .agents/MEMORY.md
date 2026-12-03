@@ -2,7 +2,7 @@
 
 Working notes for agents continuing this project. Read `PRD.md` first for scope, structure and the data model. This file records decisions, conventions and the hard-won gotchas.
 
-_Last updated: 2026-12-03_
+_Last updated: 2026-12-04_
 
 ---
 
@@ -10,7 +10,13 @@ _Last updated: 2026-12-03_
 
 - v1 is complete: all 13 sections plus the footer. The illustrated states were then replaced with generated WebP images (see PRD §8, "Generated visuals"). `pnpm lint`, `tsc` and `pnpm build` are all clean.
 - Visual QA was done with headless Playwright screenshots on mobile (390, 430) and desktop (1024×768, 1280×720, 1440×900, 1920×1080). Interaction checks passed: scenario switches, lamp toggles, Bortle radios, year slider, mobile TOC sheet.
-- **Git:** the remote is `khalshaqzzy/kelompok-9-astro`. PR #1 (generated visuals and crossfades) is merged into `main`. The night-section redesign (Kawasan → Warga) is on branch `feat/night-polish`. Commit, push or open PRs only when the user asks.
+- **Git:** the remote is `khalshaqzzy/kelompok-9-astro`, and everything is merged into `main`.
+  - PR #1: generated visuals and crossfades.
+  - PR #2 (`feat/night-polish`): night-section redesign Kawasan → Warga, decorative Kawasan plate and copy tightening.
+  - Branch from `main` for new work. Commit, push or open PRs only when the user asks.
+- **Delegation used so far:**
+  - Codex `gpt-6.2-sol`: ImageGen assets.
+  - Devin `gemini-4-neon-high`, thought_level medium, mode `ask`: copy review.
 - Pending items are owned by the user: real member names and NIMs in `src/data/site.ts`, the group's confirmation of matrix scores, the Vercel deploy, and the QR code.
 
 ## Decisions confirmed by the user
