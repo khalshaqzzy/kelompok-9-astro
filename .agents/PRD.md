@@ -195,6 +195,16 @@ These are a baseline only. The target is more polished than all three.
   - `atlas-ring` uses sky-view orientation, with T (east) on the left. The T and B glyphs were swapped after generation. Notes are in `.agents/gen-notes/deco/`.
 - `ranu-kumbolo-plate(-sm|-m).webp`: the Kawasan opener plate. Credits are in `credits.json`, and notes in `.agents/gen-notes/kawasan/plate.md`.
 
+## 8a. Deployment (Vercel)
+
+- **Build:** static export (`output: "export"`). Vercel detects Next.js and builds with `pnpm build`.
+- **Configuration:**
+  - `vercel.json` sets `framework: nextjs` and cache headers: `/images/*` for 1 week with stale-while-revalidate, `/_next/static/*` immutable.
+  - Node 20.9 or later, through `engines` in `package.json`.
+  - `metadataBase`, used for absolute Open Graph URLs, comes from `NEXT_PUBLIC_SITE_URL`. If that is unset, it falls back to `https://$VERCEL_PROJECT_PRODUCTION_URL`. Set `NEXT_PUBLIC_SITE_URL` if a custom domain is used.
+  - Icon: `src/app/icon.svg`. Share card: `src/app/opengraph-image.jpg`, a composed 1200×630 card with the title and bouquet.
+- **QR code:** generate it from the final production URL after the first deploy.
+
 ## 9. Acceptance criteria
 
 - [x] Every section in §4 is implemented and composed in `page.tsx`.

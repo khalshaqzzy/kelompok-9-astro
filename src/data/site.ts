@@ -1,4 +1,4 @@
-/** Identitas kelompok dan teks umum. Ganti nama anggota di sini. */
+/** Identitas kelompok dan teks umum. Anggota diurutkan sesuai daftar kelas. */
 export const site = {
   title: "Malam Langit Semeru",
   subtitle: "Studi Kelayakan Astrowisata Ranu Kumbolo",
@@ -7,14 +7,16 @@ export const site = {
   campus: "Institut Teknologi Bandung",
   term: "Semester 1 2026/2027",
   members: [
-    { name: "Nama Anggota 1", nim: "NIM" },
-    { name: "Nama Anggota 2", nim: "NIM" },
-    { name: "Nama Anggota 3", nim: "NIM" },
-    { name: "Nama Anggota 4", nim: "NIM" },
-    { name: "Nama Anggota 5", nim: "NIM" },
-    { name: "Nama Anggota 6", nim: "NIM" },
-    { name: "Nama Anggota 7", nim: "NIM" },
-    { name: "Nama Anggota 8", nim: "NIM" },
+    { name: "Putu Agustya Dharma", nim: "10324033" },
+    { name: "Mohamad Dimas Raditya", nim: "10523005" },
+    { name: "Novri Yani Safitri", nim: "11423035" },
+    { name: "Syifa Alya Putri", nim: "13623047" },
+    { name: "Deswita Amanda Putri", nim: "15424037" },
+    { name: "Nurul Na'im Natifah", nim: "18223106" },
+    { name: "Marsya Gadi Priyatna", nim: "10324048" },
+    { name: "Rajendra Aryasuta", nim: "10323025" },
+    { name: "Irene Wardhani Ichsan", nim: "12923019" },
+    { name: "M Khalfani Shaquille Indrajaya", nim: "18223104" },
   ],
 };
 

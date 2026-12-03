@@ -52,7 +52,7 @@ export function Footer() {
 
         <div className="mt-14">
           <h2 className="t-small mb-4 font-medium text-sky">Tim penyusun</h2>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-5">
             {site.members.map((m, i) => (
               <motion.li
                 key={`${m.name}-${i}`}
