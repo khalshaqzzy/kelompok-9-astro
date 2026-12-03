@@ -1,5 +1,7 @@
 "use client";
 
+import { Crossfade } from "@/components/Crossfade";
+import { allskySrc } from "@/data/assets";
 import clsx from "clsx";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -151,34 +153,14 @@ function AllSky({ site }: { site: SiteId }) {
   return (
     <div>
       <p className="t-small text-night-muted">Diagram all-sky: tengah = zenit, tepi = cakrawala</p>
-      <div className="relative mx-auto mt-4 aspect-square w-[78%] max-w-[300px]">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={site}
-            initial={{ opacity: 0, scale: 0.94, rotate: -8 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, scale: 1.04, rotate: 8 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 overflow-hidden rounded-full"
-            style={{
-              background: isRk
-                ? "radial-gradient(circle, #1d3f86 0%, #1f5f9a 26%, #2c8a6a 46%, #8fb544 62%, #e3b93c 74%, #e2702f 86%, #c63b2b 100%)"
-                : "radial-gradient(circle, #1d3f86 0%, #1f5f9a 34%, #2c8a6a 58%, #6fae4a 78%, #a7c24a 94%, #c8c24a 100%)",
-            }}
-          >
-            {!isRk && (
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: `conic-gradient(from ${180 - d.sources[0].angle - 28}deg, rgba(226,90,40,0.95) 0deg, rgba(226,150,50,0.6) 28deg, rgba(226,90,40,0.95) 56deg, transparent 60deg 360deg)`,
-                  WebkitMaskImage: "radial-gradient(circle, transparent 58%, black 88%)",
-                  maskImage: "radial-gradient(circle, transparent 58%, black 88%)",
-                }}
-              />
-            )}
-            <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_60%,rgba(0,0,0,0.25))]" />
-          </motion.div>
-        </AnimatePresence>
+      <div className="relative mx-auto mt-9 aspect-square w-[74%] max-w-[300px]">
+        <Crossfade
+          src={allskySrc(site)}
+          alt={isRk ? "Diagram all-sky Ranu Kumbolo: cincin skyglow dari hampir semua arah" : "Diagram all-sky TWA Ruteng: satu kubah cahaya ke arah kota"}
+          className="absolute inset-0 rounded-full bg-night-2"
+          duration={600}
+        />
+        <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.45)]" />
         <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-white/20" />
         <div className="pointer-events-none absolute inset-[25%] rounded-full ring-1 ring-white/15" />
         {[
@@ -204,7 +186,14 @@ function AllSky({ site }: { site: SiteId }) {
           </motion.span>
         ))}
       </div>
-      <p className="t-small mt-8 text-center text-star-2">{d.skyglow}</p>
+      <div className="mx-auto mt-9 max-w-[260px]">
+        <div className="h-1.5 rounded-full bg-[linear-gradient(90deg,#1d3f86,#1f6f9a,#2c8a6a,#8fb544,#e3b93c,#e2702f,#c63b2b)]" />
+        <div className="mt-1.5 flex justify-between text-[0.7rem] text-night-muted">
+          <span>Gelap</span>
+          <span>Terang</span>
+        </div>
+      </div>
+      <p className="t-small mt-4 text-center text-star-2">{d.skyglow}</p>
     </div>
   );
 }

@@ -8,7 +8,7 @@ _Last updated: 2026-12-03_
 
 ## Current state
 
-- v1 is complete: all 13 sections plus the footer. `pnpm lint`, `tsc` and `pnpm build` are all clean.
+- v1 is complete: all 13 sections plus the footer. The illustrated states were then replaced with generated WebP images (see PRD §8, "Generated visuals"). `pnpm lint`, `tsc` and `pnpm build` are all clean.
 - Visual QA was done with headless Playwright screenshots on mobile (390, 430) and desktop (1024×768, 1280×720, 1440×900, 1920×1080). Interaction checks passed: scenario switches, lamp toggles, Bortle radios, year slider, mobile TOC sheet.
 - **Nothing is committed yet.** The repo is on `main` with no commits, remote `khalshaqzzy/kelompok-9-astro`. Commit only when the user asks. If the user is on `main` when they ask, branch first.
 - Pending items are owned by the user: real member names and NIMs in `src/data/site.ts`, the group's confirmation of matrix scores, the Vercel deploy, and the QR code.
@@ -53,6 +53,13 @@ _Last updated: 2026-12-03_
    - Total: 52 entries. Re-check after any re-parse.
 6. **Watercolour PNGs** carry faint alpha far above their visible content. To find the visible bounds, threshold alpha (> 60) before cropping.
 7. **Footer star field:** it is masked with a top-to-bottom gradient (`mask-image`) so it doesn't leave a seam under the paper-to-night band.
+8. **`Crossfade` positioning.**
+   - Every state image (Bortle, all-sky, Proyeksi, Satwa, zonasi, lamp) goes through `src/components/Crossfade.tsx`. A new layer stacks on top and fades in only after it has loaded, so there is never a blank frame.
+   - The root adds `relative` only when the caller's `className` has no `absolute` or `fixed`. Combining both once collapsed every image to height 0.
+   - The caller has to give the box a size: `absolute inset-0` inside a sized parent, or an aspect ratio.
+   - A cached image can fire load before opacity 0 is painted, which skips the CSS transition, so the swap happens instantly with no fade. `onLoad` therefore waits two `requestAnimationFrame`s before setting `loaded`. Do not remove this. `scratchpad/pw/play.js` checks that playback samples catch layers mid-blend.
+   - When `src` changes, it keeps every loaded layer and drops only stale pending ones. A lower layer is removed only after the layer above it has finished fading in. Trimming by count once dropped the opaque base during fast slider drags, so the sky dimmed. Pair it with `usePreload()` for neighbouring states. Tests: `scratchpad/pw/play.js` (play) and `drag.js` (one year every 90 ms). Both must report `blank: 0`.
+9. **Proyeksi frames:** the user wants every year change to crossfade, including during play. Keep all 34 frames and do not reduce them to keyframes.
 
 ## Tooling notes (local environment)
 

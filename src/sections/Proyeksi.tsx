@@ -3,9 +3,10 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { StarField } from "@/components/StarField";
+import { Crossfade, usePreload } from "@/components/Crossfade";
+import { proyeksiSrc } from "@/data/assets";
 import { Disclosure, Kicker, spring } from "@/components/ui";
-import { bortleFromSqm, crossoverYear, fmt, nelmFromSqm, skyAt } from "@/lib/sky";
+import { bortleFromSqm, crossoverYear, fmt, skyAt } from "@/lib/sky";
 
 const MIN = 2012;
 const MAX = 2045;
@@ -16,16 +17,6 @@ const marks = [
   { year: 2045, label: "" },
 ];
 
-function Hills() {
-  return (
-    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[34%] w-full" aria-hidden>
-      <path d="M0 150 C 140 90, 260 80, 380 130 S 560 210, 640 190 S 820 90, 940 110 S 1120 170, 1200 140 V260 H0Z" fill="#0b1c22" />
-      <path d="M0 200 C 180 150, 320 170, 460 200 S 700 240, 820 220 S 1040 170, 1200 190 V260 H0Z" fill="#071318" />
-      <path d="M0 236 C 300 226, 900 226, 1200 236 V260 H0Z" fill="#050e12" />
-    </svg>
-  );
-}
-
 export function Proyeksi() {
   const [year, setYear] = useState(2025);
   const [playing, setPlaying] = useState(false);
@@ -33,15 +24,15 @@ export function Proyeksi() {
   const s = skyAt(year);
   const cross = crossoverYear();
   const over = s.ratio >= 1;
-  const glow = Math.min(1, 0.12 + s.ratio * 0.38);
-  const L = nelmFromSqm(s.sqm) - (s.ratio - 0.6) * 0.35;
+  const src = proyeksiSrc(year);
+  usePreload([year - 2, year - 1, year + 1, year + 2].filter((y) => y >= MIN && y <= MAX).map(proyeksiSrc));
 
   useEffect(() => {
     if (!playing) return;
     let y = year >= MAX ? MIN : year;
     let last = performance.now();
     const tick = (t: number) => {
-      if (t - last > 140) {
+      if (t - last > 280) {
         last = t;
         y += 1;
         setYear(y);
@@ -63,13 +54,8 @@ export function Proyeksi() {
     <section id="proyeksi" data-section="proyeksi" data-theme="night" className="night relative overflow-hidden bg-night text-star">
       <div className="relative min-h-[100svh]">
         <div className="absolute inset-0">
-          <StarField limitingMag={L} glow={glow} milkyWay={1} count={2600} seed={21} />
-          <Hills />
-          <motion.div
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-lamp/40 via-lamp/10 to-transparent mix-blend-screen"
-            animate={{ opacity: Math.min(1, s.ratio * 0.55) }}
-            transition={{ duration: 0.5 }}
-          />
+          <Crossfade src={src} alt={`Simulasi langit Ranu Kumbolo tahun ${year}`} className="absolute inset-0" duration={playing ? 480 : 750} />
+          <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-night/20 to-transparent max-md:bg-gradient-to-b max-md:from-night/60 max-md:via-night/10 max-md:to-night/70" />
           <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night to-transparent" />
         </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Img } from "@/components/Img";
+import { sm } from "@/components/Crossfade";
 import { Disclosure, Kicker } from "@/components/ui";
 import { gan } from "@/data/study";
 import { fmt } from "@/lib/sky";
@@ -9,23 +11,30 @@ function Radar({ kind }: { kind: "rk" | "ruteng" }) {
   const size = 280;
   const c = size / 2;
   const isRk = kind === "rk";
-  const maxKm = isRk ? 50 : 180;
-  const r = (km: number) => (km / maxKm) * (c - 14);
+  // Skala mengikuti peta latar: setengah lebar gambar = 55 km (Bromo) atau 200 km (Ruteng).
+  const halfKm = isRk ? 55 : 200;
+  const r = (km: number) => (km / halfKm) * c;
+  const map = isRk ? "/images/gen/peta/radar-bromo.webp" : "/images/gen/peta/radar-ruteng.webp";
   const rings = isRk ? [25, 50] : [50, 100, 150];
 
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="w-full" role="img" aria-label={isRk ? "Sebaran 13 observasi Globe at Night dalam radius 50 km dari Bromo" : "Tidak ada observasi dalam radius 150 km dari Ruteng"}>
+    <div className="relative aspect-square w-full">
+    <div className="absolute inset-0 overflow-hidden rounded-full bg-night-2 ring-1 ring-white/10">
+      <Img src={map} srcMobile={sm(map)} alt="" className="absolute inset-0 size-full object-cover brightness-[1.45] contrast-[1.05] saturate-[1.1]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_55%,rgba(10,26,34,0.75)_100%)]" />
+    </div>
+    <svg viewBox={`0 0 ${size} ${size}`} className="relative w-full" role="img" aria-label={isRk ? "Sebaran 13 observasi Globe at Night dalam radius 50 km dari Bromo" : "Tidak ada observasi dalam radius 150 km dari Ruteng"}>
       <defs>
         <radialGradient id={`rg-${kind}`}>
           <stop offset="0" stopColor={isRk ? "#7cc3dd" : "#a9cc6c"} stopOpacity=".12" />
           <stop offset="1" stopColor={isRk ? "#7cc3dd" : "#a9cc6c"} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <circle cx={c} cy={c} r={c - 14} fill={`url(#rg-${kind})`} />
+      <circle cx={c} cy={c} r={c - 1} fill={`url(#rg-${kind})`} />
       {rings.map((km) => (
         <g key={km}>
           <circle cx={c} cy={c} r={r(km)} fill="none" stroke="rgba(231,240,236,0.16)" strokeDasharray={km === 150 && !isRk ? "0" : "3 4"} />
-          <text x={c + 4} y={c - r(km) + 12} className="t-num fill-night-muted text-[9px]">
+          <text x={c + 4} y={c - r(km) + 12} className="t-num fill-star-2 text-[9px] [paint-order:stroke] [stroke:rgba(10,26,34,0.85)] [stroke-width:3px]">
             {km} km
           </text>
         </g>
@@ -37,7 +46,7 @@ function Radar({ kind }: { kind: "rk" | "ruteng" }) {
         animate={{ rotate: 360 }}
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
       >
-        <path d={`M${c},${c} L${c},${14} A${c - 14},${c - 14} 0 0,1 ${c + (c - 14) * Math.sin(0.5)},${c - (c - 14) * Math.cos(0.5)} Z`} fill={isRk ? "rgba(124,195,221,0.12)" : "rgba(169,204,108,0.1)"} />
+        <path d={`M${c},${c} L${c},${1} A${c - 1},${c - 1} 0 0,1 ${c + (c - 1) * Math.sin(0.5)},${c - (c - 1) * Math.cos(0.5)} Z`} fill={isRk ? "rgba(124,195,221,0.12)" : "rgba(169,204,108,0.1)"} />
       </motion.g>
       <circle cx={c} cy={c} r="4" fill={isRk ? "#7cc3dd" : "#a9cc6c"} />
       <text x={c} y={c + 18} textAnchor="middle" className="fill-star text-[10px] font-medium">
@@ -82,6 +91,7 @@ function Radar({ kind }: { kind: "rk" | "ruteng" }) {
         </g>
       )}
     </svg>
+    </div>
   );
 }
 

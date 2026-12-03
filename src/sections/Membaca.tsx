@@ -3,7 +3,8 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { StarField } from "@/components/StarField";
+import { Crossfade, usePreload } from "@/components/Crossfade";
+import { bortleSrc } from "@/data/assets";
 import { Kicker, spring } from "@/components/ui";
 import { bortle } from "@/data/study";
 
@@ -36,6 +37,7 @@ const markers: Record<number, { label: string; tone: string }[]> = {
 export function Membaca() {
   const [cls, setCls] = useState(4);
   const b = bortle[cls - 1];
+  usePreload([cls - 1, cls + 1].filter((c) => c >= 1 && c <= 9).map(bortleSrc));
 
   return (
     <section id="membaca" data-section="membaca" data-theme="night" className="night relative bg-night pb-24 text-star md:pb-36">
@@ -65,8 +67,14 @@ export function Membaca() {
 
           <div className="panel-night rounded-[32px] p-4 md:p-6">
             <div className="relative mx-auto aspect-square w-full max-w-[460px]">
-              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_45%,#0d2633,#081319_70%)] shadow-[inset_0_0_80px_rgba(0,0,0,0.6)]" />
-              <StarField limitingMag={b.nelmMid} glow={b.glow} milkyWay={1} dome count={2400} seed={11} className="absolute inset-0" />
+              <Crossfade
+                src={bortleSrc(cls)}
+                alt={`Simulasi langit kelas Bortle ${cls}: ${b.mw}`}
+                className="absolute inset-0 rounded-full bg-night-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]"
+                imgClassName="scale-[1.035]"
+                duration={550}
+              />
+              <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(0,0,0,0.55)]" />
               <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-white/10" />
               {/* Compass */}
               {[
@@ -75,7 +83,7 @@ export function Membaca() {
                 ["T", "left-3 top-1/2 -translate-y-1/2"],
                 ["B", "right-3 top-1/2 -translate-y-1/2"],
               ].map(([l, pos]) => (
-                <span key={l} className={`absolute text-[0.7rem] font-medium text-night-muted ${pos}`}>
+                <span key={l} className={`absolute text-[0.7rem] font-medium text-star/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] ${pos}`}>
                   {l}
                 </span>
               ))}
