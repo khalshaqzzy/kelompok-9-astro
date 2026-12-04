@@ -72,7 +72,7 @@ export function Senja() {
       className="night relative bg-paper"
       style={{ height: reduce ? "auto" : "520svh" }}
     >
-      <div className={reduce ? "relative" : "sticky top-0 h-[100svh] overflow-hidden"}>
+      <div className={reduce ? "relative" : "sticky top-0 h-[100svh] overflow-hidden supports-[height:100dvh]:h-[100dvh]"}>
         <motion.div style={reduce ? undefined : { clipPath: clip }} className="absolute inset-0 bg-night">
           <motion.div style={reduce ? undefined : { scale: imgScale }} className="absolute inset-0">
             <Img
