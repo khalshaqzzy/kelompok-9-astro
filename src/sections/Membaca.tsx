@@ -69,7 +69,7 @@ export function Membaca() {
                 alt={`Simulasi langit kelas Bortle ${cls}: ${b.mw}`}
                 className="absolute inset-0 rounded-full bg-night-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]"
                 imgClassName="scale-[1.035]"
-                duration={550}
+                duration={690}
               />
               <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(0,0,0,0.55)]" />
               <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-white/10" />
@@ -165,7 +165,7 @@ export function Membaca() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.29 }}
                 className="tile-night mt-5 rounded-[18px] p-4 md:p-5"
               >
                 <p className="text-[1.1rem] font-medium tracking-[-0.02em]">

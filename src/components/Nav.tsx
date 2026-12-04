@@ -1,9 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { useEffect, useState } from "react";
 import { sections, site } from "@/data/site";
+import { QuizLink } from "./QuizLink";
 import { scrollToId } from "./SmoothScroll";
 import { spring } from "./ui";
 
@@ -14,6 +15,9 @@ const desktopLinks = [
   { id: "kelayakan", label: "Kelayakan" },
   { id: "mitigasi", label: "Menjaga langit" },
 ];
+
+const DOT = 56;
+const dockSpring = { type: "spring" as const, stiffness: 170, damping: 26, mass: 1 };
 
 export function Mark({ className }: { className?: string }) {
   return (
@@ -71,6 +75,20 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const night = theme === "night";
   const activeLabel = sections.find((s) => s.id === active)?.label ?? "";
+  const collapsed = active !== "awal" && !open;
+  const dragControls = useDragControls();
+  const [vw, setVw] = useState(390);
+
+  useEffect(() => {
+    const onResize = () => setVw(window.innerWidth);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Expanded dock: centred, max 420px inside the 16px gutters. Collapsed: a 56px circle at the left.
+  const dockW = Math.min(420, vw - 32);
+  const dockX = (vw - 32 - dockW) / 2;
 
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -98,7 +116,7 @@ export function Nav() {
       <motion.header
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ ...spring, delay: 0.9 }}
+        transition={{ ...spring, delay: 1.15 }}
         className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden justify-center px-6 pt-4 md:flex"
       >
         <nav
@@ -149,19 +167,22 @@ export function Nav() {
         </span>
       </div>
 
-      {/* Mobile dock */}
+      {/* Mobile dock: full bar on the hero, collapses to a circle on the left afterwards */}
       <motion.div
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ ...spring, delay: 1.2 }}
-        className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(14px,env(safe-area-inset-bottom))] md:hidden"
+        transition={{ ...spring, delay: 1.5 }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex px-4 pb-[max(14px,env(safe-area-inset-bottom))] md:hidden"
       >
-        <button
+        <motion.button
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-label={`Daftar isi. Bagian saat ini: ${activeLabel}`}
+          initial={false}
+          animate={{ width: collapsed ? DOT : dockW, x: collapsed ? 0 : dockX }}
+          transition={dockSpring}
           className={clsx(
-            "flex h-14 w-full max-w-[420px] items-center gap-3 rounded-full pr-2 pl-2 text-left transition-[background-color,color,box-shadow] duration-500",
+            "pointer-events-auto flex h-14 shrink-0 items-center gap-3 overflow-hidden rounded-full pr-2 pl-2 text-left transition-[background-color,color,box-shadow] duration-700",
             "backdrop-blur-xl backdrop-saturate-150",
             night
               ? "bg-night-2/75 text-star shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
@@ -185,29 +206,43 @@ export function Nav() {
             </svg>
             <Mark className={clsx("size-4", night ? "text-sky" : "text-fern")} />
           </span>
-          <span className="relative h-6 min-w-0 flex-1 overflow-hidden">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={activeLabel}
-                initial={{ y: 18, opacity: 0, filter: "blur(4px)" }}
-                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                exit={{ y: -18, opacity: 0, filter: "blur(4px)" }}
-                transition={spring}
-                className="absolute inset-0 truncate text-[0.98rem] leading-6 font-medium tracking-[-0.015em]"
-              >
-                {activeLabel}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          <span className={clsx("rounded-full px-4 py-2 text-[0.85rem] font-medium", night ? "bg-star text-night" : "bg-ink text-paper-3")}>
-            Isi
-          </span>
-        </button>
+          <motion.span
+            aria-hidden={collapsed}
+            initial={false}
+            animate={{ opacity: collapsed ? 0 : 1, filter: collapsed ? "blur(4px)" : "blur(0px)" }}
+            transition={{ duration: collapsed ? 0.25 : 0.5, delay: collapsed ? 0 : 0.2 }}
+            className="flex min-w-0 flex-1 items-center gap-3"
+          >
+            <span className="relative h-6 min-w-0 flex-1 overflow-hidden">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={activeLabel}
+                  initial={{ y: 18, opacity: 0, filter: "blur(4px)" }}
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  exit={{ y: -18, opacity: 0, filter: "blur(4px)" }}
+                  transition={spring}
+                  className="absolute inset-0 truncate text-[0.98rem] leading-6 font-medium tracking-[-0.015em] whitespace-nowrap"
+                >
+                  {activeLabel}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <span className={clsx("shrink-0 rounded-full px-4 py-2 text-[0.85rem] font-medium", night ? "bg-star text-night" : "bg-ink text-paper-3")}>
+              Isi
+            </span>
+          </motion.span>
+        </motion.button>
       </motion.div>
 
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-[60] md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div
+            className="fixed inset-0 z-[60] md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
             <button aria-label="Tutup daftar isi" className="absolute inset-0 bg-night/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
               role="dialog"
@@ -216,42 +251,56 @@ export function Nav() {
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 380, damping: 38 }}
+              transition={{ type: "spring", stiffness: 260, damping: 34 }}
               drag="y"
+              dragListener={false}
+              dragControls={dragControls}
               dragConstraints={{ top: 0, bottom: 0 }}
               dragElastic={{ top: 0, bottom: 0.6 }}
               onDragEnd={(_, info) => {
                 if (info.offset.y > 90 || info.velocity.y > 500) setOpen(false);
               }}
-              className="absolute inset-x-0 bottom-0 max-h-[82svh] overflow-y-auto rounded-t-[28px] bg-paper-3 px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] text-ink shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)]"
+              className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-[28px] bg-paper-3 text-ink shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)]"
             >
-              <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-ink/15" />
-              <p className="t-small mb-2 px-2 text-ink-muted">{site.subtitle}</p>
-              <ol>
-                {sections.map((s, i) => {
-                  const on = s.id === active;
-                  return (
-                    <li key={s.id}>
-                      <button
-                        onClick={() => go(s.id)}
-                        className={clsx(
-                          "flex min-h-12 w-full items-center gap-4 rounded-2xl px-3 text-left text-[1.02rem] font-medium tracking-[-0.015em] transition-colors",
-                          on ? "bg-ink text-paper-3" : "hover:bg-ink/5",
-                        )}
-                      >
-                        <span className={clsx("t-num w-6 text-[0.8rem]", on ? "text-paper-3/60" : "text-ink-muted")}>
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="flex-1">{s.label}</span>
-                        <span
-                          aria-hidden
-                          className={clsx("size-2 rounded-full", s.theme === "night" ? "bg-night" : "bg-sun", on && "ring-2 ring-paper-3/40")}
-                        />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
+              {/* Drag only from the header so the list can scroll natively */}
+              <div className="shrink-0 touch-none px-5 pt-3 pb-3" onPointerDown={(e) => dragControls.start(e)}>
+                <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-ink/15" />
+                <p className="t-small mb-3 px-2 text-ink-muted">{site.subtitle}</p>
+                <QuizLink
+                  onClick={() => setOpen(false)}
+                  className="h-12 w-full bg-fern text-[0.98rem] text-paper-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-12px_rgba(22,79,111,0.7)]"
+                />
+              </div>
+              <div
+                data-lenis-prevent
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(env(safe-area-inset-bottom)+88px)]"
+              >
+                <ol>
+                  {sections.map((s, i) => {
+                    const on = s.id === active;
+                    return (
+                      <li key={s.id}>
+                        <button
+                          onClick={() => go(s.id)}
+                          className={clsx(
+                            "flex min-h-12 w-full items-center gap-4 rounded-2xl px-3 text-left text-[1.02rem] font-medium tracking-[-0.015em] transition-colors",
+                            on ? "bg-ink text-paper-3" : "hover:bg-ink/5",
+                          )}
+                        >
+                          <span className={clsx("t-num w-6 text-[0.8rem]", on ? "text-paper-3/60" : "text-ink-muted")}>
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="flex-1">{s.label}</span>
+                          <span
+                            aria-hidden
+                            className={clsx("size-2 rounded-full", s.theme === "night" ? "bg-night" : "bg-sun", on && "ring-2 ring-paper-3/40")}
+                          />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             </motion.div>
           </motion.div>
         )}

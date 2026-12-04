@@ -34,7 +34,7 @@ function Quota() {
             initial={{ opacity: 0, scale: 0 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.006, type: "spring", stiffness: 400, damping: 20 }}
+            transition={{ delay: i * 0.006, type: "spring", stiffness: 248, damping: 20 }}
             className="aspect-square rounded-full bg-star/70"
           />
         ))}
@@ -82,7 +82,7 @@ export function Paket() {
                   initial={{ opacity: 0, x: 16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-10%" }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
+                  transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
                   className="relative flex gap-4 pb-6 last:pb-0"
                 >
                   <span className="t-num relative z-10 grid size-8 shrink-0 place-items-center rounded-full bg-night text-[0.8rem] font-medium text-star ring-1 ring-white/25">

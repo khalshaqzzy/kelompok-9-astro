@@ -75,7 +75,7 @@ export function Satwa() {
               className="w-full"
             />
             <div className="relative mt-5 aspect-[2/1] overflow-hidden rounded-2xl bg-night-2 ring-1 ring-white/[0.06]">
-              <Crossfade src={satwaSrc(src)} alt={`${s.title}: ${s.from}`} className="absolute inset-0" duration={700} />
+              <Crossfade src={satwaSrc(src)} alt={`${s.title}: ${s.from}`} className="absolute inset-0" duration={880} />
               <span className="absolute top-3 left-3 rounded-full bg-night/70 px-2.5 py-1 text-[0.72rem] text-star-2 ring-1 ring-white/10 backdrop-blur">
                 {s.from}
               </span>
@@ -106,7 +106,7 @@ export function Satwa() {
               initial={{ opacity: 0, y: 40, rotate: 0 }}
               whileInView={{ opacity: 1, y: 0, rotate: f.tilt }}
               viewport={{ once: true, margin: "-10%" }}
-              transition={{ type: "spring", stiffness: 90, damping: 16, delay: i * 0.1 }}
+              transition={{ type: "spring", stiffness: 56, damping: 16, delay: i * 0.1 }}
               whileHover={{ rotate: 0, y: -6 }}
               className="grain relative overflow-hidden rounded-[28px] bg-paper-3 p-5 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] md:p-7"
             >

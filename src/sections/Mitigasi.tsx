@@ -26,7 +26,7 @@ function Zonasi() {
           src={zonasiSrc(z)}
           alt={`Peta zonasi, ${zone.name} disorot`}
           className="absolute inset-0 rounded-[24px]"
-          duration={600}
+          duration={750}
           small
         />
         <svg viewBox="0 0 320 320" className="absolute inset-0 size-full" role="group" aria-label="Ketuk zona pada peta">
@@ -83,7 +83,7 @@ function Zonasi() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.29 }}
             className="mt-5"
           >
             <h3 className="text-[1.6rem] leading-tight font-medium tracking-[-0.03em]">{zone.name}</h3>
@@ -139,7 +139,7 @@ function Lampu() {
   return (
     <div className="panel-paper overflow-hidden rounded-[32px] md:grid md:grid-cols-[1.05fr_1fr]">
       <div className="relative aspect-square overflow-hidden bg-night md:aspect-auto md:min-h-[460px]">
-        <Crossfade src={src} alt="Simulasi lampu jalan di Desa Ranupani" className="absolute inset-0" duration={550} />
+        <Crossfade src={src} alt="Simulasi lampu jalan di Desa Ranupani" className="absolute inset-0" duration={690} />
         <div className="absolute top-4 left-4 w-40 rounded-2xl bg-night/70 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-md">
           <p className="text-[0.7rem] text-night-muted">Cahaya ke langit</p>
           <p className={clsx("t-num text-[1.5rem] leading-none font-medium transition-colors", skyPct > 40 ? "text-lamp" : "text-star")}>
@@ -211,7 +211,7 @@ export function Mitigasi() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+                transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
                 className="rounded-[24px] bg-paper-3/70 p-5 ring-1 ring-ink/8"
               >
                 <span className="t-small text-ink-muted">{i === 3 ? "Jangka panjang" : "Segera"}</span>

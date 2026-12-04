@@ -4,8 +4,8 @@ import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState, type ReactNode } from "react";
 
-export const spring = { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.8 };
-export const softSpring = { type: "spring" as const, stiffness: 180, damping: 26 };
+export const spring = { type: "spring" as const, stiffness: 260, damping: 30, mass: 0.8 };
+export const softSpring = { type: "spring" as const, stiffness: 112, damping: 22 };
 
 /** Segmented control with a sliding thumb. */
 export function Segmented<T extends string>({
@@ -120,7 +120,7 @@ export function Disclosure({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ height: softSpring, opacity: { duration: 0.2 } }}
+            transition={{ height: softSpring, opacity: { duration: 0.26 } }}
             className="overflow-hidden"
           >
             <div className="pb-6">{children}</div>

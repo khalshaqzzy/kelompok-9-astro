@@ -6,6 +6,7 @@ export const site = {
   course: "AS3106 Astronomi dan Lingkungan × AS3107 Astrowisata",
   campus: "Institut Teknologi Bandung",
   term: "Semester 1 2026/2027",
+  quizUrl: "https://wayground.com/join?gc=29659595",
   members: [
     { name: "Putu Agustya Dharma", nim: "10324033" },
     { name: "Mohamad Dimas Raditya", nim: "10523005" },

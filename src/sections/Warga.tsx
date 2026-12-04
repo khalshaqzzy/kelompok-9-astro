@@ -105,9 +105,9 @@ function Radar({ kind }: { kind: "rk" | "ruteng" }) {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{
-                  delay: 0.3 + i * 0.06,
+                  delay: 0.39 + i * 0.06,
                   type: "spring",
-                  stiffness: 300,
+                  stiffness: 186,
                   damping: 18,
                 }}
                 style={{
@@ -173,7 +173,7 @@ function MagnitudeGap() {
       initial={reduce ? false : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: "-15%" }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={{ duration: 1.17, ease: [0.22, 1, 0.36, 1], delay }}
     />
   );
 
@@ -255,7 +255,7 @@ function MagnitudeGap() {
               initial={reduce ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 1 }}
+              transition={{ delay: 1.3 }}
             />
             <span
               className="t-num absolute top-4 -translate-x-1/2 t-caption font-medium whitespace-nowrap text-lamp"
@@ -442,7 +442,7 @@ export function Warga() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{
-                  duration: 0.6,
+                  duration: 0.78,
                   ease: [0.22, 1, 0.36, 1],
                   delay: i * 0.07,
                 }}

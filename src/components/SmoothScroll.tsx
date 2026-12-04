@@ -39,7 +39,7 @@ export function SmoothScroll() {
   useReveal();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -16 } });
+    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, anchors: { offset: -16 } });
     let raf = 0;
     const loop = (t: number) => {
       lenis.raf(t);
@@ -59,6 +59,6 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.8 });
   else el.scrollIntoView({ behavior: "smooth" });
 }

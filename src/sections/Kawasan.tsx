@@ -95,7 +95,7 @@ export function Kawasan() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{
-                duration: 0.8,
+                duration: 1.04,
                 ease: [0.22, 1, 0.36, 1],
                 delay: i * 0.08,
               }}

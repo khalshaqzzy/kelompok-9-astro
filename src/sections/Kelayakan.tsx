@@ -20,7 +20,7 @@ function Gauge({ score, label, accent }: { score: number; label: string; accent:
   const text = useTransform(mv, (v) => fmt(v, 2));
   const angle = useTransform(mv, (v) => -90 + ((v - 1) / 4) * 180);
   useEffect(() => {
-    const c = animate(mv, score, { type: "spring", stiffness: 90, damping: 18 });
+    const c = animate(mv, score, { type: "spring", stiffness: 56, damping: 18 });
     return () => c.stop();
   }, [score, mv]);
   const R = 92;
@@ -101,7 +101,7 @@ function Dots({ value, base, color }: { value: number; base: number; color: stri
             layout
             className={clsx("size-2.5 rounded-full", !filled && "bg-ink/10")}
             animate={{ scale: added ? [1, 1.5, 1] : 1, backgroundColor: filled ? (added ? "#d08a3c" : color) : "rgba(28,42,34,0.1)" }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.59 }}
           />
         );
       })}
@@ -135,7 +135,7 @@ export function Kelayakan() {
             initial={{ y: "45%", opacity: 0.6 }}
             whileInView={{ y: "0%", opacity: 1 }}
             viewport={{ once: true, margin: "-10%" }}
-            transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 3.12, ease: [0.22, 1, 0.36, 1] }}
             className="w-[min(70vw,420px)]"
           >
             <Img src="/images/art/flower-ochre.png" alt="" className="h-auto w-full" />
@@ -264,7 +264,7 @@ export function Kelayakan() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${(c.weight / 15) * 100}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.04, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </span>
                   <span className="t-num t-small w-9 text-ink-muted">{c.weight}%</span>

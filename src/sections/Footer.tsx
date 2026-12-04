@@ -59,7 +59,7 @@ export function Footer() {
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.04, duration: 0.4 }}
+                transition={{ delay: i * 0.04, duration: 0.52 }}
                 className="rounded-2xl bg-white/[0.04] p-3.5 ring-1 ring-white/[0.06]"
               >
                 <p className="text-[0.95rem] font-medium tracking-[-0.01em]">{m.name}</p>

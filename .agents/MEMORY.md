@@ -25,8 +25,8 @@ _Last updated: 2026-12-04_
   - pnpm is not pinned: Vercel picks the version from the lockfile (v9), and the local pnpm is 11.
 - **Still owned by the user:**
   - the group's confirmation of matrix scores
-  - running the Vercel deploy
-  - the QR code for the exhibition, made from the final production URL
+  - running the Vercel deploy (production is `ranu-kumbolo.vercel.app`)
+- **QR (2026-12-04):** made for `https://ranu-kumbolo.vercel.app` in `materials/qr/` (A4 poster PNG+PDF, 150 mm card PNG+PDF, standalone SVG/PNG/PDF; not committed). Payload is uppercase so it fits alphanumeric mode (version 3, ECC H). Backdrop from Codex `gpt-6.2-sol`. jsQR fails only on very large renders (>1200 px QR); every downscale decodes.
 
 ## Decisions confirmed by the user
 
@@ -62,8 +62,18 @@ _Last updated: 2026-12-04_
   - UI instructions such as "geser tahunnya", "coba terapkan" or "pilih salah satu"
   - the course, campus and semester line
   
-  Gemini 4 Neon reviewed the copy and its suggestions were applied after a fact check. Weights are still mentioned in Kelayakan, and the closing line became "Langit gelap mudah hilang dan sulit dikembalikan."
+  Gemini 4 Neon reviewed the copy and its suggestions were applied after a fact check. Weights are still mentioned in Kelayakan, and the closing line became "Langit indah mudah hilang dan sulit dikembalikan."
 - **Darker night:** the user asked whether these sections should be darker. We agreed on a gradual darkening (`.night-descent`), from #0a1a22 to #050d12, never pure black.
+
+## Decisions (2026-12-04, `feat/nav-quiz`)
+
+- **Quiz:** `site.quizUrl` = `https://wayground.com/join?gc=29659595` (decoded from the owner's joinmyquiz QR). `QuizLink` ("Take Quiz", English by owner request) appears in the mobile TOC sheet header and after the Kesimpulan closing line. Not on desktop nav, by owner choice.
+- **Hero:** the "Lihat skor kelayakan" button was removed; only "Mulai membaca" remains.
+- **Mobile dock:** full bar on the hero; once `active !== "awal"` it collapses to a 56px circle (progress ring) at the left gutter. Width/x are animated numerically from `window.innerWidth`, not with `layout`, to avoid scale distortion.
+- **TOC sheet:** drag starts only from the header (`useDragControls`, `dragListener={false}`); the list scrolls natively (`data-lenis-prevent`, `overscroll-contain`) with ~88px extra bottom padding for the iOS Safari floating toolbar. Dragging the whole sheet was why items 12–13 could not be reached.
+- **Proyeksi:** the control card became a slim translucent bar at the bottom of the full-screen sky (one row on desktop, two on mobile), so the crossfading image stays visible. The status sentence and stat tiles were dropped; "Asumsi perhitungan" moved below the image.
+- **Motion pace:** the owner wanted everything slightly slower. Durations and delays were scaled ×1.3, spring stiffness ×0.62 (`spring` 260/30, `softSpring` 112/22), CSS reveal 1.15–1.4s, Lenis lerp 0.085 and `scrollToId` 1.8s. Proyeksi crossfade timing was left unchanged.
+- **Closing line:** "Langit indah mudah hilang dan sulit dikembalikan."
 
 ## Gotchas (learned the hard way)
 
@@ -97,6 +107,7 @@ _Last updated: 2026-12-04_
 ## Tooling notes (local environment)
 
 - **Python PIL** lives in user site-packages, so `python3 -I` cannot import it. Run Python without `-I` when you need PIL.
+- **Linux session (2026-12-04):** Chromium needed missing system libs; `.deb`s were extracted into the scratchpad and loaded via `LD_LIBRARY_PATH` (no sudo). pnpm runs as `npx pnpm@9`.
 - **Playwright:** it is not in the project. A copy is installed in the session scratchpad (`pw/`, playwright 1.58) and launched with `executablePath` set to `~/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/...`.
 - **Previewing the build:** serve `out/` with `python3 -m http.server 4321`. Scroll in scripts with `window.__lenis.scrollTo(y, { immediate: true, force: true })`.
 - **Visual QA:** prefer headless screenshots and contact sheets. Use the `preview_*` browser tools only when the user asks for browser work.

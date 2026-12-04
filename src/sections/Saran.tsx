@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Img } from "@/components/Img";
+import { QuizLink } from "@/components/QuizLink";
 import { Kicker, spring } from "@/components/ui";
 import { recommendations } from "@/data/study";
 
@@ -82,7 +83,7 @@ function Rekomendasi() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.29 }}
           >
             <p className="t-small text-ink-muted md:hidden">{r.full}</p>
             <ul className="mt-2 space-y-3 md:mt-0">
@@ -91,7 +92,7 @@ function Rekomendasi() {
                   key={it}
                   initial={{ opacity: 0, x: 12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.05, duration: 0.3 }}
+                  transition={{ delay: 0.07 + i * 0.05, duration: 0.39 }}
                   className="flex items-start gap-3 rounded-2xl bg-paper/70 p-4 ring-1 ring-ink/[0.06]"
                 >
                   <svg viewBox="0 0 16 16" className="mt-0.5 size-4 shrink-0 text-fern" aria-hidden>
@@ -123,7 +124,7 @@ export function Saran() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: (i % 2) * 0.08 }}
+              transition={{ duration: 0.91, ease: [0.22, 1, 0.36, 1], delay: (i % 2) * 0.08 }}
               className="flex flex-col rounded-[28px] bg-paper-3/80 p-6 ring-1 ring-ink/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] md:p-8"
             >
               <p className={clsx("t-display t-num text-[clamp(2.6rem,7vw,3.6rem)]", toneClass[f.tone])}>{f.figure}</p>
@@ -151,14 +152,15 @@ export function Saran() {
             initial={{ opacity: 0, rotate: -20, scale: 0.8 }}
             whileInView={{ opacity: 1, rotate: 0, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 60, damping: 14 }}
+            transition={{ type: "spring", stiffness: 37, damping: 14 }}
             className="pointer-events-none mx-auto mb-6 size-28 md:size-36"
           >
             <Img src="/images/art/flower-coral.png" alt="" className="size-full object-contain" />
           </motion.div>
           <p className="t-display text-[clamp(2.2rem,7.5vw,4.6rem)] text-balance">
-            Langit gelap mudah hilang <span className="text-fern">dan sulit dikembalikan.</span>
+            Langit indah mudah hilang <span className="text-fern">dan sulit dikembalikan.</span>
           </p>
+          <QuizLink className="mt-10 h-14 bg-ink pr-7 pl-5 text-[1rem] text-paper-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_14px_30px_-12px_rgba(28,42,34,0.6)] md:mt-12" />
         </div>
       </div>
     </section>

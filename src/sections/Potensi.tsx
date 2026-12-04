@@ -36,7 +36,7 @@ function Carousel() {
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
+            transition={{ duration: 0.91, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
             className="group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-[28px] bg-night-3 ring-1 ring-white/10 sm:w-[46%] md:w-[31%]"
           >
             <Img

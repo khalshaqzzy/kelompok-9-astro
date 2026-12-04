@@ -63,7 +63,7 @@ The visual arc runs from **paper (dusk) to night and back to paper (dawn)**. The
 
 **Navigation**
 - **Desktop:** floating pill nav with an animated active pill.
-- **Mobile:** brand at the top that fades on scroll; a bottom dock with a progress ring, the current section label and an "Isi" button that opens a draggable table-of-contents sheet.
+- **Mobile:** brand at the top that fades on scroll; a bottom dock with a progress ring, the current section label and an "Isi" button. After the hero the dock collapses to a progress-ring circle at the left. It opens a table-of-contents sheet (drag from the header) with a "Take Quiz" link.
 - The nav theme follows the `[data-theme]` of whatever is under it. The `theme-color` meta tag updates as you scroll.
 
 ## 5. Design system

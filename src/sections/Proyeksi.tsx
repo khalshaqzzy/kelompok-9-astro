@@ -1,21 +1,15 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Crossfade, usePreload } from "@/components/Crossfade";
 import { proyeksiSrc } from "@/data/assets";
-import { Disclosure, Kicker, spring } from "@/components/ui";
+import { Disclosure, Kicker } from "@/components/ui";
 import { bortleFromSqm, crossoverYear, fmt, skyAt } from "@/lib/sky";
 
 const MIN = 2012;
 const MAX = 2045;
-const marks = [
-  { year: 2012, label: "Data awal" },
-  { year: 2025, label: "Data terakhir" },
-  { year: 2035, label: "R ≈ 1" },
-  { year: 2045, label: "" },
-];
+const marks = [{ year: 2012 }, { year: 2025 }, { year: 2035 }, { year: 2045 }];
 
 export function Proyeksi() {
   const [year, setYear] = useState(2025);
@@ -48,8 +42,6 @@ export function Proyeksi() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing]);
 
-  const pct = ((year - MIN) / (MAX - MIN)) * 100;
-
   return (
     <section id="proyeksi" data-section="proyeksi" data-theme="night" className="night relative overflow-hidden bg-night text-star">
       <div className="relative min-h-[100svh]">
@@ -74,18 +66,15 @@ export function Proyeksi() {
             </p>
           </div>
 
-          <div className="panel-night mt-16 rounded-[28px] p-5 md:max-w-2xl md:p-7">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="t-small text-night-muted">{s.measured ? "Data satelit" : "Proyeksi"}</p>
-                <p className="t-display t-num text-[4.5rem] leading-none md:text-[5.5rem]">{year}</p>
-              </div>
-              <button
-                onClick={() => setPlaying((p) => !p)}
-                className="mb-2 inline-flex h-11 items-center gap-2 rounded-full bg-star px-4 text-[0.9rem] font-medium text-night transition-transform active:scale-95"
-                aria-label={playing ? "Jeda" : "Putar dari 2012 sampai 2045"}
-              >
-                <span className="relative grid size-4 place-items-center">
+          {/* Slim control bar pinned to the bottom so the sky stays visible */}
+          <div className="mt-16 w-full rounded-[22px] bg-night/45 p-4 ring-1 ring-white/10 backdrop-blur-md backdrop-saturate-150 md:max-w-4xl md:p-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:flex-nowrap">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setPlaying((p) => !p)}
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-star text-night transition-transform active:scale-95"
+                  aria-label={playing ? "Jeda" : "Putar dari 2012 sampai 2045"}
+                >
                   {playing ? (
                     <span className="flex gap-[3px]">
                       <span className="h-3.5 w-[3px] rounded bg-night" />
@@ -96,88 +85,72 @@ export function Proyeksi() {
                       <path d="M2 1.2v9.6c0 .5.5.8.9.5l7.6-4.8c.4-.3.4-.8 0-1.1L2.9.7C2.5.4 2 .7 2 1.2Z" fill="currentColor" />
                     </svg>
                   )}
-                </span>
-                {playing ? "Jeda" : "Putar"}
-              </button>
+                </button>
+                <div className="leading-none">
+                  <p className="t-display t-num text-[2.4rem] leading-none md:text-[2.8rem]">{year}</p>
+                  <p className="t-caption mt-1 text-night-muted">{s.measured ? "Data satelit" : "Proyeksi"}</p>
+                </div>
+              </div>
+
+              <dl className="ml-auto flex items-baseline gap-4 md:order-last md:ml-0">
+                <div>
+                  <dt className="t-caption text-night-muted">SQM</dt>
+                  <dd className="t-num text-[1.05rem] font-medium tracking-[-0.02em]">{fmt(s.sqm, 2)}</dd>
+                </div>
+                <div>
+                  <dt className="t-caption text-night-muted">Rasio R</dt>
+                  <dd className={clsx("t-num text-[1.05rem] font-medium tracking-[-0.02em] transition-colors", over && "text-lamp")}>{fmt(s.ratio, 2)}</dd>
+                </div>
+                <div>
+                  <dt className="t-caption text-night-muted">Bortle</dt>
+                  <dd className="t-num text-[1.05rem] font-medium tracking-[-0.02em]">{bortleFromSqm(s.sqm)}</dd>
+                </div>
+              </dl>
+
+              <div className="relative w-full pb-2 md:min-w-0 md:flex-1">
+                <input
+                  type="range"
+                  min={MIN}
+                  max={MAX}
+                  step={1}
+                  value={year}
+                  onChange={(e) => {
+                    setPlaying(false);
+                    setYear(+e.target.value);
+                  }}
+                  aria-label="Tahun"
+                  aria-valuetext={`${year}, SQM ${fmt(s.sqm)}`}
+                  className="range relative z-10 block"
+                  style={{
+                    ["--track" as string]: `linear-gradient(90deg, var(--color-sky) 0%, var(--color-sky) ${((2025 - MIN) / (MAX - MIN)) * 100}%, var(--color-lamp) ${((2025 - MIN) / (MAX - MIN)) * 100}%, var(--color-lamp) 100%)`,
+                    ["--thumb" as string]: over ? "var(--color-lamp)" : "#e7f0ec",
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-x-[14px] top-[36px] h-4">
+                  {marks.map((m) => (
+                    <span
+                      key={m.year}
+                      className="t-num absolute -translate-x-1/2 text-[0.68rem] text-night-muted"
+                      style={{ left: `${((m.year - MIN) / (MAX - MIN)) * 100}%` }}
+                    >
+                      {m.year}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <div className="relative mt-5">
-              <input
-                type="range"
-                min={MIN}
-                max={MAX}
-                step={1}
-                value={year}
-                onChange={(e) => {
-                  setPlaying(false);
-                  setYear(+e.target.value);
-                }}
-                aria-label="Tahun"
-                aria-valuetext={`${year}, SQM ${fmt(s.sqm)}`}
-                className="range relative z-10"
-                style={{
-                  ["--track" as string]: `linear-gradient(90deg, var(--color-sky) 0%, var(--color-sky) ${((2025 - MIN) / (MAX - MIN)) * 100}%, var(--color-lamp) ${((2025 - MIN) / (MAX - MIN)) * 100}%, var(--color-lamp) 100%)`,
-                  ["--thumb" as string]: over ? "var(--color-lamp)" : "#e7f0ec",
-                }}
-              />
-              <div className="pointer-events-none absolute inset-x-[14px] top-[30px] h-5">
-                {marks.map((m) => (
-                  <span
-                    key={m.year}
-                    className="absolute -translate-x-1/2 text-center"
-                    style={{ left: `${((m.year - MIN) / (MAX - MIN)) * 100}%` }}
-                  >
-                    <span className="t-num block text-[0.68rem] text-night-muted">{m.year}</span>
-                  </span>
-                ))}
-              </div>
-              <span className="sr-only">{pct}</span>
-            </div>
-
-            <dl className="mt-8 grid grid-cols-3 gap-2">
-              <div className="rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/[0.06]">
-                <dt className="t-small text-night-muted">SQM</dt>
-                <dd className="t-num mt-1 text-[1.35rem] font-medium tracking-[-0.02em]">{fmt(s.sqm, 2)}</dd>
-              </div>
-              <div
-                className={clsx(
-                  "rounded-2xl p-3 ring-1 transition-colors",
-                  over ? "bg-lamp/15 ring-lamp/30" : "bg-white/[0.04] ring-white/[0.06]",
-                )}
-              >
-                <dt className="t-small text-night-muted">Rasio R</dt>
-                <dd className={clsx("t-num mt-1 text-[1.35rem] font-medium tracking-[-0.02em]", over && "text-lamp")}>{fmt(s.ratio, 2)}</dd>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/[0.06]">
-                <dt className="t-small text-night-muted">Bortle</dt>
-                <dd className="t-num mt-1 text-[1.35rem] font-medium tracking-[-0.02em]">{bortleFromSqm(s.sqm)}</dd>
-              </div>
-            </dl>
-
-            <div className="relative mt-4 h-12 overflow-hidden">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.p
-                  key={over ? "over" : "under"}
-                  initial={{ y: 24, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -24, opacity: 0 }}
-                  transition={spring}
-                  className={clsx("t-small absolute inset-0", over ? "text-lamp" : "text-star-2")}
-                >
-                  {over
-                    ? "Cahaya buatan sudah melampaui langit alami."
-                    : `Langit alami masih lebih terang, tapi selisihnya ${s.ratio > 0.6 ? "terus menyempit" : "mulai menyempit"}.`}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-
-            <Disclosure title="Asumsi perhitungan">
-              <p className="t-body text-[0.95rem] text-star-2">
-                Dengan laju konstan +4,92% per tahun dan latar alami 0,171 mcd/m², didapat SQM ≈ 21,24 pada 2035 (R ≈ 1,02) dan ≈ 20,94 pada
-                2045 (R ≈ 1,65). Secara global, luas permukaan Bumi yang diterangi juga naik sekitar 2,2% per tahun.
-              </p>
-            </Disclosure>
           </div>
+        </div>
+      </div>
+
+      <div className="wrap relative pb-20 md:pb-28">
+        <div className="max-w-2xl">
+          <Disclosure title="Asumsi perhitungan">
+            <p className="t-body text-[0.95rem] text-star-2">
+              Dengan laju konstan +4,92% per tahun dan latar alami 0,171 mcd/m², didapat SQM ≈ 21,24 pada 2035 (R ≈ 1,02) dan ≈ 20,94 pada
+              2045 (R ≈ 1,65). Secara global, luas permukaan Bumi yang diterangi juga naik sekitar 2,2% per tahun.
+            </p>
+          </Disclosure>
         </div>
       </div>
     </section>

@@ -17,7 +17,7 @@ function Line({ children, delay }: { children: string; delay: number }) {
         className="block"
         initial={reduce ? false : { y: "105%" }}
         animate={{ y: "0%" }}
-        transition={{ duration: 1.1, ease, delay }}
+        transition={{ duration: 1.43, ease, delay }}
       >
         {children}
       </motion.span>
@@ -65,22 +65,22 @@ export function Hero() {
         <motion.p
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          transition={{ duration: 1.04, delay: 0.13 }}
           className="t-small mb-4 font-medium text-fern md:mb-6"
         >
           {site.subtitle}
         </motion.p>
         <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-10">
           <h1 className="t-display text-[clamp(4.2rem,21vw,11.5rem)] text-ink">
-            <Line delay={0.15}>Malam</Line>
-            <Line delay={0.28}>Langit</Line>
-            <Line delay={0.41}>Semeru</Line>
+            <Line delay={0.2}>Malam</Line>
+            <Line delay={0.36}>Langit</Line>
+            <Line delay={0.53}>Semeru</Line>
           </h1>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.75 }}
+            transition={{ duration: 1.17, ease, delay: 0.98 }}
             className="max-w-[30rem] md:pb-4"
           >
             <p className="font-display text-[1.32rem] leading-[1.34] font-medium tracking-[-0.025em] text-ink min-[400px]:text-[1.45rem] md:text-[1.7rem]">
@@ -106,14 +106,6 @@ export function Hero() {
                 <Mark className="size-5 text-sun transition-transform duration-500 group-hover:rotate-90" />
                 Mulai membaca
               </button>
-              <button
-                onClick={() => scrollToId("kelayakan")}
-                className="inline-flex h-12 items-center rounded-full bg-paper-3/70 px-4 md:px-5 text-[0.95rem] font-medium tracking-[-0.01em] text-ink ring-1 ring-ink/12 backdrop-blur transition-[background-color,transform] duration-300 hover:bg-paper-3 active:scale-[0.97]"
-              >
-                <span className="hidden min-[420px]:inline md:inline">Lihat skor&nbsp;</span>
-                <span className="min-[420px]:hidden md:hidden">Skor&nbsp;</span>
-                kelayakan
-              </button>
             </div>
           </motion.div>
         </div>
@@ -128,7 +120,7 @@ export function Hero() {
         <motion.div
           initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)", scale: 1.04, filter: "blur(10px)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 2.2, ease, delay: 0.35 }}
+          transition={{ duration: 2.86, ease, delay: 0.45 }}
           className="origin-bottom"
         >
           <div className="mx-auto -mb-[4%] w-[116%] -translate-x-[7%] pt-4 md:hidden">

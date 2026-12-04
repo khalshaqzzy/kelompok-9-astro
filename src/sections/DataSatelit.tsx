@@ -19,7 +19,7 @@ function Counter({ value, digits = 2 }: { value: number; digits?: number }) {
     if (!inView) return;
     const c = animate(mv, value, {
       type: "spring",
-      stiffness: 70,
+      stiffness: 43,
       damping: 18,
     });
     return () => c.stop();
@@ -128,7 +128,7 @@ function Timeline({ site }: { site: SiteId }) {
             fill={`url(#fill-${site})`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 1.04, delay: 0.39 }}
           />
           <line x1={x(2012)} x2={x(2025)} y1={y(t0)} y2={y(t1)} stroke={color} strokeOpacity="0.45" strokeDasharray="5 5" />
           <motion.path
@@ -141,7 +141,7 @@ function Timeline({ site }: { site: SiteId }) {
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.56, ease: [0.22, 1, 0.36, 1] }}
           />
           {hover != null && <line x1={x(h.year)} x2={x(h.year)} y1={PAD.t} y2={H - PAD.b} stroke="rgba(231,240,236,0.25)" />}
           {data.map((d, i) => (
@@ -199,7 +199,7 @@ function AllSky({ site }: { site: SiteId }) {
               : "Diagram all-sky TWA Ruteng: satu kubah cahaya ke arah kota"
           }
           className="absolute inset-0 rounded-full bg-night-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
-          duration={600}
+          duration={750}
         />
         <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.45)]" />
         <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-white/20" />
@@ -226,7 +226,7 @@ function AllSky({ site }: { site: SiteId }) {
             key={`${site}-${s.label}`}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...spring, delay: 0.35 }}
+            transition={{ ...spring, delay: 0.45 }}
             className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-night/85 px-2 py-0.5 text-[0.72rem] font-medium whitespace-nowrap text-lamp ring-1 ring-lamp/40 backdrop-blur"
             style={pos(s.angle, 31)}
           >
@@ -378,7 +378,7 @@ export function DataSatelit() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.33 }}
                   >
                     <h3 className="text-[1.6rem] leading-[1.1] font-medium tracking-[-0.03em] md:text-[2rem]">
                       {isRk ? "Dikepung dari segala arah." : "Satu kubah cahaya yang terisolasi."}
